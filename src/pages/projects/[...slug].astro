@@ -2,25 +2,27 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getEntry, getCollection } from 'astro:content';
 import { render } from 'astro:content';
+import ProjectGallery from '../../components/ProjectGallery.astro';
+import ProjectShare from '../../components/ProjectShare.astro';
 
 export async function getStaticPaths() {
 	const projects = await getCollection('projects');
-	return projects.map((entry) => ({ params: { slug: entry.id } }));
+	return projects.filter(entry => entry.data.status !== 'draft').map((entry) => ({ params: { slug: entry.id } }));
 }
 
 const { slug: rawSlug } = Astro.params;
 const slug = Array.isArray(rawSlug) ? rawSlug[0] : rawSlug;
 const project = slug ? await getEntry('projects', slug) : null;
 
-if (!project) {
+if (!project || project.data.status === 'draft') {
 	return Astro.redirect('/projects');
 }
 
 const { Content } = await render(project);
 ---
 
-<BaseLayout title={project.data.title} description={project.data.location ? `${project.data.title} — ${project.data.location}. Quan Electrical, Kilkenny.` : project.data.title} image={project.data.afterImage || project.data.beforeImage}>
-	<article class="py-20 md:py-28">
+<BaseLayout title={project.data.title} description={project.data.location ? `${project.data.title} — ${project.data.location}. Quan Electrical, Kilkenny.` : project.data.title} image={project.data.gallery[0]?.src || project.data.afterImage || project.data.beforeImage}>
+	<article class="py-20 md:py-28" data-project-id={project.id} data-project-updated={project.data.updatedAt || ''}>
 		<div class="container mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
 			<header>
 				{project.data.location && (
@@ -28,7 +30,8 @@ const { Content } = await render(project);
 				)}
 				<h1 class="font-heading mt-2 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">{project.data.title}</h1>
 			</header>
-			{(project.data.beforeImage || project.data.afterImage) && (
+			{project.data.gallery.length > 0 && <ProjectGallery photos={project.data.gallery} title={project.data.title} />}
+			{project.data.gallery.length === 0 && (project.data.beforeImage || project.data.afterImage) && (
 				<div class="mt-10 grid gap-6 sm:grid-cols-2">
 					{project.data.beforeImage && (
 						<figure class="overflow-hidden rounded-2xl border border-slate-200 shadow-lg">
@@ -45,8 +48,9 @@ const { Content } = await render(project);
 				</div>
 			)}
 			<div class="prose prose-slate prose-lg mt-12 max-w-none prose-a:text-amber-600">
-				<Content />
+				{project.data.descriptionFormat === 'plain' ? <p class="whitespace-pre-line">{project.body}</p> : project.body?.trim() ? <Content /> : <p class="whitespace-pre-line">{project.data.solution}</p>}
 			</div>
+			<ProjectShare image={project.data.gallery[0]?.src || project.data.afterImage || project.data.beforeImage} title={project.data.title} url={`https://quanelectrical.com/projects/${project.id}/`} />
 			<p class="mt-14">
 				<a href="/contact" class="inline-flex rounded-xl bg-amber-500 px-8 py-4 font-heading font-semibold text-slate-900 shadow-sm transition hover:bg-amber-400">Get a quote</a>
 			</p>

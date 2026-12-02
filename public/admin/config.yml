@@ -53,38 +53,9 @@ collections:
       - { label: "Pricing notes", name: "pricingNotes", widget: "text", required: false }
       - { label: "Featured image", name: "image", widget: "image", required: false }
 
-  # ——— Projects / Case studies ———
-  - name: "projects"
-    label: "Projects"
-    folder: "src/content/projects"
-    create: true
-    slug: "{{slug}}"
-    fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Location", name: "location", widget: "string", required: false }
-      - { label: "Problem", name: "problem", widget: "text", required: false }
-      - { label: "Solution", name: "solution", widget: "markdown" }
-      - { label: "Tags", name: "tags", widget: "list", required: false }
-      - label: "Before image"
-        name: "beforeImage"
-        widget: "image"
-        required: false
-      - label: "After image"
-        name: "afterImage"
-        widget: "image"
-        required: false
+  # Project drafts/photos are private; manage them at /owner/ rather than this public Git-backed CMS.
 
-  # ——— Testimonials ———
-  - name: "testimonials"
-    label: "Testimonials"
-    folder: "src/content/testimonials"
-    create: true
-    slug: "{{slug}}"
-    fields:
-      - { label: "Customer name", name: "name", widget: "string" }
-      - { label: "Town / area", name: "town", widget: "string", required: false }
-      - { label: "Quote", name: "quote", widget: "text" }
-      - { label: "Rating (1–5)", name: "rating", widget: "number", value_type: "int", min: 1, max: 5, required: false }
+  # Google reviews are fetched automatically; no manual review collection.
 
   # ——— FAQs ———
   - name: "faqs"

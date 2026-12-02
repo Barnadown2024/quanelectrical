@@ -1,0 +1,24 @@
+---
+interface Props {title:string;url:string;image?:string}
+const {title,url,image}=Astro.props;
+const message=`${title} — Quan Electrical\n${url}`;
+---
+<section class="mt-12 border-t border-slate-200 pt-7" aria-label="Share this project">
+  <h2 class="font-heading text-lg font-semibold">Share this project</h2>
+  <div class="mt-4 flex flex-wrap gap-3">
+    <a class="share-link" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer"><span aria-hidden="true" class="font-bold">f</span> Facebook</a>
+    <button class="share-link" type="button" data-instagram-open>Instagram</button>
+    <a class="share-link" href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="share-link" href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(message)}`}>Email</a>
+    <button class="share-link" type="button" data-copy-project={url}>Copy link</button>
+    <button class="share-link" type="button" data-native-project={url} data-title={title} hidden>More sharing options</button>
+  </div>
+  <dialog data-instagram-dialog class="m-auto w-[min(100%-2rem,520px)] rounded-2xl bg-white p-7 shadow-2xl backdrop:bg-slate-950/80"><h3 class="font-heading text-2xl font-bold">Share on Instagram</h3><p class="mt-4 text-slate-600">Save a project photograph and copy the caption, then finish your post in Instagram.</p><textarea data-instagram-caption readonly class="mt-4 w-full rounded-lg border border-slate-300 p-3 text-sm" rows="4">{message}</textarea><div class="mt-5 flex flex-wrap gap-3">{image?.startsWith('/uploads/')&&<a class="share-link" href={image} download>Download photo</a>}<button type="button" class="share-link" data-instagram-copy>Copy caption</button><button type="button" class="share-link" data-instagram-close>Close</button></div><p data-instagram-status class="mt-3 text-sm text-slate-600" role="status"></p></dialog>
+  <p data-copy-status class="mt-3 text-sm text-slate-600" role="status"></p>
+</section>
+<style>.share-link{display:inline-flex;min-height:44px;align-items:center;gap:8px;border:1px solid #cbd5e1;border-radius:9px;padding:10px 15px;font-size:14px;font-weight:600;background:white}.share-link:hover{border-color:#d97706;color:#92400e}</style>
+<script>
+  document.querySelectorAll('[data-instagram-open]').forEach(button=>{const dialog=button.closest('section').querySelector('[data-instagram-dialog]');button.addEventListener('click',()=>dialog.showModal());dialog.querySelector('[data-instagram-close]').addEventListener('click',()=>dialog.close());dialog.querySelector('[data-instagram-copy]').addEventListener('click',async()=>{const text=dialog.querySelector('textarea');try{await navigator.clipboard.writeText(text.value);dialog.querySelector('[data-instagram-status]').textContent='Caption copied.'}catch{text.select();dialog.querySelector('[data-instagram-status]').textContent='Select and copy the caption above.'}})});
+  document.querySelectorAll('[data-copy-project]').forEach(button=>button.addEventListener('click',async()=>{const status=button.closest('section').querySelector('[data-copy-status]');try{await navigator.clipboard.writeText(button.getAttribute('data-copy-project'));status.textContent='Project link copied.'}catch{status.textContent='Copy this link: '+button.getAttribute('data-copy-project')}}));
+  if(navigator.share)document.querySelectorAll('[data-native-project]').forEach(button=>{button.hidden=false;button.addEventListener('click',async()=>{try{await navigator.share({title:button.getAttribute('data-title'),url:button.getAttribute('data-native-project')})}catch{}})});
+</script>

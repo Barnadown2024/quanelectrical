@@ -19,7 +19,14 @@ export async function onRequestGet(context) {
 	const authUrl = new URL('https://github.com/login/oauth/authorize');
 	authUrl.searchParams.set('client_id', clientId);
 	authUrl.searchParams.set('redirect_uri', redirectUri);
-	authUrl.searchParams.set('scope', 'repo,user');
+	authUrl.searchParams.set('scope', 'public_repo');
 	authUrl.searchParams.set('state', state);
-	return Response.redirect(authUrl.href, 302);
+	return new Response(null, {
+		status: 302,
+		headers: {
+			Location: authUrl.href,
+			'Set-Cookie': `__Host-qe_oauth_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`,
+			'Cache-Control': 'no-store',
+		},
+	});
 }

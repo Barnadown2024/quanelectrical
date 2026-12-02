@@ -9,7 +9,7 @@ export default defineConfig({
 	site: 'https://quanelectrical.com',
 	integrations: [
 		sitemap({
-			filter: (page) => !page.includes('/admin') && !page.includes('/api/'),
+			filter: (page) => !page.includes('/admin') && !page.includes('/owner') && !page.includes('/api/'),
 		}),
 		mdx(),
 	],

@@ -72,3 +72,30 @@ The “About” and service copy can be refined once Larry confirms experience, 
 | `npm run dev`  | Start dev server |
 | `npm run build`| Production build |
 | `npm run preview` | Preview build |
+
+
+## Owner projects and social sharing
+
+The owner dashboard is at `/owner/`. It uses the existing GitHub OAuth app and permits accounts with push access to `Barnadown2024/quanelectrical`. OAuth credentials stay in memory and the server validates state and popup origin.
+
+The repository is **public**. Draft text and new photographs are therefore stored privately in the existing D1 database using `migrations/0002_owner_drafts.sql`; they are not committed to Git. Apply that migration before deploying. Only `Publish project` / `Publish changes` commits project Markdown and photos to main, triggering the existing Cloudflare Git build. Save draft on a published item keeps the existing page online. The dashboard verifies the actual project page/version before sharing. Website update time is separate from the save itself.
+
+Owners can upload JPG/PNG/WebP photographs, add captions, select/reorder a cover, preview a project, and prepare Facebook, Instagram, WhatsApp, email and copied-link shares. Instagram uses downloadable square/portrait/Story PNGs and a copied caption. No social messages or posts are sent automatically. HEIC photos must first be converted to JPG. Google reviews are read-only and have no owner editing workflow.
+
+The legacy `/admin/` CMS now manages other site content; its project and testimonial collections are removed to prevent private drafts being committed to public Git. Existing testimonial files are retained as a dated initial fallback.
+
+## Automatic Google reviews: one-time setup
+
+1. Create/select a Google Cloud project, enable billing and Places API (New), and review its request pricing/quotas. These Google account/billing steps require the account holder.
+2. Create a server API key restricted to Places API (New), with a suitable daily quota. Never put this key in browser code or Git.
+3. Confirm Quan Electrical’s Google Place ID against its name, website and supplied business listing.
+4. Store `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` as Cloudflare Pages production secrets, then redeploy. Use `wrangler pages secret put NAME --project-name quanelectrical` with stdin or the Cloudflare dashboard; do not place secrets in command arguments.
+5. Verify `/api/reviews` returns `available: true`, the correct business rating/count, review text and author/source attribution. Verify the live homepage replaces the initial fallback automatically.
+
+`/api/reviews` uses the official Places API and requests a selection of up to five reviews. It does not scrape Google or persist/cache API review content. The homepage fetches when the review area is approached. Google attribution and direct review/author links are preserved. Missing credentials/provider failures retain the dated pre-existing verified testimonials and a link to Google, without claiming a successful refresh. The owner performs no review maintenance after setup.
+
+Google attribution logos are unmodified official assets from https://developers.google.com/static/maps/documentation/images/Google_Maps_Attribution_Assets.zip.
+
+## Checks
+
+`npm test` runs authentication, repository publishing, private D1 draft and Google response tests. `npm run build` produces the static site. Browser checks should include private draft round trips, upload processing, version-verified social sharing, image export, and the automatic reviews success/fallback paths.

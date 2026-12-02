@@ -2,7 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
-const projects = await getCollection('projects');
+const projects = (await getCollection('projects'))
+	.filter(project => project.data.status !== 'draft')
+	.sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
 ---
 
 <BaseLayout title="Projects" description="Electrical project case studies — rewires, commercial, EV charger installation in Kilkenny & South East Ireland. Quan Electrical.">
@@ -20,7 +22,7 @@ const projects = await getCollection('projects');
 					<article class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-amber-200 hover:shadow-xl">
 						<a href={`/projects/${project.id}`} class="block aspect-video overflow-hidden">
 							<img
-								src={project.data.afterImage ?? project.data.beforeImage ?? 'https://picsum.photos/seed/' + project.id + '/800/450'}
+								src={project.data.gallery[0]?.src ?? project.data.afterImage ?? project.data.beforeImage ?? '/uploads/full-electrical-installations.png'}
 								alt={`${project.data.title} — Quan Electrical`}
 								width={800}
 								height={450}
