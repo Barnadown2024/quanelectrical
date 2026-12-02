@@ -1491,3 +1491,21 @@ select {
 .sidebar {
   min-width: 0;
 }
+
+/* Keep the destination and actual export size visible on each format button. */
+.format-options button {
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  justify-content: flex-start;
+  text-align: center;
+}
+.format-options .format-use {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+.format-options .format-size {
+  margin-top: 0;
+  white-space: nowrap;
+}

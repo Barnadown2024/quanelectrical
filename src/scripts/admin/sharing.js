@@ -241,16 +241,24 @@ export function renderSharing(records, notify, selectedId) {
     b.prepend(icon(key));
     platforms.append(b);
   }
-  for (const [key, label, size] of [
-    ["square", "Square", "1080 × 1080"],
-    ["portrait", "Portrait", "1080 × 1350"],
-    ["story", "Story", "1080 × 1920"],
+  for (const [key, label, size, use] of [
+    ["square", "Square", "1080 × 1080", "Facebook & Instagram posts"],
+    ["portrait", "Portrait", "1080 × 1350", "Facebook & Instagram posts"],
+    [
+      "story",
+      "Story / Status",
+      "1080 × 1920",
+      "Facebook & Instagram Stories · WhatsApp Status",
+    ],
   ]) {
     const b = button(label, () => {
       format = key;
       renderImage();
     });
-    b.append(el("small", {}, size));
+    b.append(
+      el("small", { class: "format-size" }, size),
+      el("span", { class: "format-use" }, use),
+    );
     b.dataset.format = key;
     formats.append(b);
   }
