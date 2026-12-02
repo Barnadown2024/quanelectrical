@@ -1,35 +1,8 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
-import { render } from 'astro:content';
-
-const faqs = await getCollection('faqs');
-const rendered = await Promise.all(faqs.map(async (faq) => {
-	const { Content } = await render(faq);
-	return { faq, Content };
-}));
+import BaseLayout from '../../layouts/BaseLayout.astro';import PageIntro from '../../components/PageIntro.astro';
+import {page,collection} from '../../lib/cms/public.js';import {renderBody} from '../../lib/cms/render.js';
+const data=await page(Astro.locals,'faqs'),records=await collection(Astro.locals,'faq');
 ---
-
-<BaseLayout title="FAQs" description="FAQs — electrician Kilkenny & South East Ireland. Rewires, EICR, EV charger installation, pricing, certification. Quan Electrical. Free quote.">
-	<section class="py-20 md:py-28">
-		<div class="container mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-			<div class="max-w-2xl">
-				<p class="font-heading text-sm font-semibold uppercase tracking-wider text-amber-600">Help</p>
-				<h1 class="font-heading mt-2 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">Electrician Kilkenny — frequently asked questions</h1>
-				<p class="mt-4 text-lg text-slate-600">
-					Common questions about rewires, EICR, EV chargers, pricing and certification. Can't find what you need? <a href="/contact" class="font-semibold text-amber-600 hover:text-amber-700">Get a free quote</a>.
-				</p>
-			</div>
-			<dl class="mt-16 space-y-1">
-				{rendered.map(({ faq, Content }) => (
-					<div class="border-b border-slate-200 py-10 last:border-0">
-						<dt class="font-heading text-lg font-semibold text-slate-900">{faq.data.question}</dt>
-						<dd class="prose prose-slate mt-3 max-w-none text-slate-600 prose-a:text-amber-600">
-							<Content />
-						</dd>
-					</div>
-				))}
-			</dl>
-		</div>
-	</section>
+<BaseLayout title={data.metaTitle||data.title} description={data.description}>
+ <section class="px-4 py-20 sm:px-6"><div class="mx-auto max-w-3xl"><PageIntro data={data}/><dl class="mt-12">{records.map(r=><div class="border-b border-slate-200 py-8"><dt class="font-heading text-xl font-semibold">{r.data.title}</dt><dd class="prose prose-slate mt-4" set:html={renderBody(r.data.body)}/></div>)}</dl></div></section>
 </BaseLayout>

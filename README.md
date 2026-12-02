@@ -1,101 +1,72 @@
 # Quan Electrical — quanelectrical.com
 
-Professional electrician website for **Kilkenny, Ireland** (Larry Quan). Built with Astro, Tailwind CSS, and a full Git-based CMS so content can be updated without touching code.
+Astro 5 / Tailwind 4 website hosted on the existing Cloudflare Pages project `quanelectrical`. The owner manages all public pages at **https://quanelectrical.com/admin/**. `/owner/` redirects there.
 
-## Stack
+## Owner workflow
 
-- **Astro** — static site, SEO-friendly
-- **Tailwind CSS v4** — styling (`@tailwindcss/vite` + `@tailwindcss/typography`)
-- **MDX** — rich content (e.g. blog)
-- **Decap CMS** — admin at `/admin`; content in Git (GitHub backend)
-- **Cloudflare Pages** — host + optional Functions (OAuth, contact form)
+1. Enter an authorised email at `/admin/`, then the eight-digit code sent to that address. Codes expire in ten minutes; sessions last twelve hours.
+2. Choose Homepage, About, Services, Projects, FAQs, Contact, Privacy, Terms or Settings.
+3. Edit text/images. Save draft keeps changes private. Preview opens the actual page using the saved draft and requires your signed-in session.
+4. Publish updates the website directly. No GitHub login, commit or rebuild is involved. Concurrent edits are rejected rather than overwritten.
+5. Archive/Restore removes/restores collection items without permanently deleting them. Existing published addresses remain fixed.
 
-## Quick start
+Projects support multiple JPEG/PNG/WebP photographs, captions, alt text, cover selection and display order. Browser resizing and server decode/re-encoding remove photo metadata. HEIC must be exported as JPEG first. New media is private in R2; the website serves it publicly only when referenced by published content.
 
-```bash
-npm install
-npm run dev
-```
+Sharing prepares Facebook, Instagram, WhatsApp, email, copied links/captions and square/portrait/Story PNGs. Nothing is posted or sent automatically. Instagram uses an exported photo and copied caption. Shared links are checked against the actual published project/version.
 
-Open [http://localhost:4321](http://localhost:4321).  
-CMS admin: [http://localhost:4321/admin](http://localhost:4321/admin).
+## Data and access
 
-## Build & deploy (Cloudflare Pages)
+- D1 binding `DB`: existing `quanelectrical-db`. `contact_submissions` is preserved. `cms_records` contains separate draft and published snapshots and revision checks.
+- R2 binding `MEDIA`: **private** bucket `quanelectrical-media`. Keep public bucket access disabled.
+- Runtime secrets `ADMIN_EMAILS` (comma-separated allowlist) and `ADMIN_AUTH_SECRET` (cryptographic random secret) enable login. No public-address fallback is allowed.
+- Existing `RESEND_API_KEY` and `EMAIL_FROM` send sign-in codes; `NOTIFICATION_EMAIL` controls enquiry alerts separately. Updating the public contact email in Settings does not grant admin access.
+- Sessions use hashed random tokens and Secure/HttpOnly/SameSite cookies; challenges are hashed, expire, permit five guesses and are rate limited by address/IP. Removing an email from the allowlist revokes its access on the next request.
+- Legacy GitHub OAuth routes return 410 and Decap has been removed. GitHub remains a developer source/deployment system only. Legacy function/helper files are retained for historical tests and are not routed by the advanced-mode Worker.
+- Google reviews are read-only and use `/api/reviews`. No API review content is persisted.
 
-```bash
+## Develop and verify
+
+```sh
+npm ci
+wrangler d1 execute quanelectrical-db --local --file=migrations/0003_content_admin.sql
+node scripts/import-content.mjs /tmp/quan-cms-seed.sql
+wrangler d1 execute quanelectrical-db --local --file=/tmp/quan-cms-seed.sql
 npm run build
-npx wrangler pages deploy dist --project-name quanelectrical
+wrangler pages dev dist
+npm test
+node scripts/check-cms-runtime.mjs
 ```
 
-Or connect this repo in the Cloudflare Pages dashboard for automatic deploys on push.
+Use `.dev.vars` for local secrets; it is ignored. Local D1/R2 state is isolated from production. `scripts/import-content.mjs` emits idempotent seed SQL and does not overwrite existing records. `src/lib/cms/seed.json` is the retained initial public website content, not the live source of truth after migration. Do not copy production drafts, database exports or keys into Git.
 
-## CMS (Decap) on Cloudflare Pages
+The Astro Cloudflare adapter generates an advanced-mode Worker; the build flattens it to `_worker.js` and retains its imported Wasm module so Pages can package the image decoder. Every retained API is routed through `src/pages/api/`; the old root `functions/` directory does not run alongside it. Apex redirection, security headers and authenticated preview checks are in `src/middleware.ts`. Sitemap routes read published D1 records. New public content and metadata are server rendered.
 
-Decap uses the **GitHub** backend. For login to work on Cloudflare Pages you need a GitHub OAuth proxy:
+For desktops whose synced build directory becomes inaccessible, `npm run build -- --outDir /tmp/quan-cms-dist` and `wrangler pages dev /tmp/quan-cms-dist` use an ordinary temporary build directory. Production continues to build to `dist`.
 
-1. **GitHub OAuth App**  
-   Create an app at [GitHub Developer Settings](https://github.com/settings/developers).  
-   Homepage: `https://quanelectrical.com` (or your Pages URL).  
-   Callback: `https://your-site.pages.dev/api/auth` (or your proxy URL).
+## Deploy and recover
 
-2. **OAuth proxy**  
-   Use a Cloudflare Worker/Pages Function that implements the [GitHub OAuth flow](https://decapcms.org/docs/github-backend/) and exposes `GET/POST /api/auth`.  
-   Example projects: [decap-proxy](https://github.com/sterlingwes/decap-proxy), [netlify-cms-cloudflare-pages](https://github.com/i40west/netlify-cms-cloudflare-pages).
+```sh
+npm test
+npm run build
+wrangler pages deploy dist --project-name quanelectrical --branch main
+```
 
-3. **Config**  
-   In `public/admin/config.yml` set:
-   - `backend.repo` → your GitHub repo (e.g. `Barnadown2024/quanelectrical`)
-   - `backend.base_url` → your Cloudflare Pages URL (where the OAuth proxy runs)
-   - `backend.auth_endpoint` → `api/auth`
+User preference authorises publication after checks. Preserve the current Pages project/domain/audience. Before migration, export D1 outside Git and retain the prior deployment ID. Apply additive SQL migrations and initial import before switching the public renderer. Verify record counts, known service/project URLs, admin/API privacy, assets and live website.
 
-Until the proxy is set up, use the CMS locally with [Decap’s local development flow](https://decapcms.org/docs/local-development/) (e.g. `npx decap-server`).
+Recovery must retain current D1/R2 content. Rolling source back to the old Git-only renderer can hide newly authored content; prefer the last working CMS deployment or a forward fix. Keep a D1 export (including current CMS records) and R2 media backup plus deployed source version. Restore/test these in an isolated database/bucket before any production restore. Never reseed over newer content or delete the current storage to roll back application code.
 
-## Content structure (CMS-managed)
+## Automatic Google reviews — no paid review service
 
-- **Site settings** — `src/data/settings.json` (phone, email, address, hours, social)
-- **Services** — `src/content/services/*.md`
-- **Projects** — `src/content/projects/*.md`
-- **Testimonials** — `src/content/testimonials/*.md`
-- **FAQs** — `src/content/faqs/*.md`
-- **Blog** — `src/content/blog/*.mdx`
+The owner explicitly requires no Google or third-party review fees. `/api/reviews` therefore uses only the Google Business Profile APIs; the paid Places endpoint and key flow are removed, with a regression test preventing their use. No billing account or paid Google service has been activated by this work.
 
-Uploads go to `public/uploads/`.
+The user confirmed that `diarmuidj.keane@gmail.com` manages Quan Electrical's verified Business Profile. The remaining one-time prerequisites are Google API project approval and OAuth authorisation by that manager. Follow Google's Business Profile prerequisites and OAuth documentation; do not attach billing or purchase a widget. If Google requires a billing action, stop and report it rather than enrolling the user.
 
-## About / copy
+Server-only secrets: `GOOGLE_BUSINESS_CLIENT_ID`, `GOOGLE_BUSINESS_CLIENT_SECRET`, `GOOGLE_BUSINESS_REFRESH_TOKEN`, `GOOGLE_BUSINESS_LOCATION` (accounts/ACCOUNT/locations/LOCATION). Use a production OAuth consent configuration so refresh access is not limited by a testing-mode token expiry. Read the correct managed location before configuring it. The implementation uses only read calls and exposes no reply/edit controls.
 
-The “About” and service copy can be refined once Larry confirms experience, certifications, and exact service list. Placeholder content is based on public snippets (Lead Foreman, domestic/commercial/industrial, Dublin Institute of Technology).
+The route refreshes access automatically, verifies the business name, retrieves paginated reviews/rating/count and preserves author/source attribution. It does not persist API review content. Until connected it returns `available:false`; the homepage retains the pre-existing verified reviews and explicitly dated 2 December 2026 snapshot. No ongoing owner review entry is required after authorisation, but revoked access needs reconnecting.
 
-## Scripts
+Sources: https://developers.google.com/my-business/content/prereqs ; https://developers.google.com/my-business/content/implement-oauth ; https://developers.google.com/my-business/reference/rest/v4/accounts.locations.reviews/list .
 
-| Command        | Action           |
-|----------------|------------------|
-| `npm run dev`  | Start dev server |
-| `npm run build`| Production build |
-| `npm run preview` | Preview build |
+## Dependency scope
 
-
-## Owner projects and social sharing
-
-The owner dashboard is at `/owner/`. It uses the existing GitHub OAuth app and permits accounts with push access to `Barnadown2024/quanelectrical`. OAuth credentials stay in memory and the server validates state and popup origin.
-
-The repository is **public**. Draft text and new photographs are therefore stored privately in the existing D1 database using `migrations/0002_owner_drafts.sql`; they are not committed to Git. Apply that migration before deploying. Only `Publish project` / `Publish changes` commits project Markdown and photos to main, triggering the existing Cloudflare Git build. Save draft on a published item keeps the existing page online. The dashboard verifies the actual project page/version before sharing. Website update time is separate from the save itself.
-
-Owners can upload JPG/PNG/WebP photographs, add captions, select/reorder a cover, preview a project, and prepare Facebook, Instagram, WhatsApp, email and copied-link shares. Instagram uses downloadable square/portrait/Story PNGs and a copied caption. No social messages or posts are sent automatically. HEIC photos must first be converted to JPG. Google reviews are read-only and have no owner editing workflow.
-
-The legacy `/admin/` CMS now manages other site content; its project and testimonial collections are removed to prevent private drafts being committed to public Git. Existing testimonial files are retained as a dated initial fallback.
-
-## Automatic Google reviews: one-time setup
-
-1. Create/select a Google Cloud project, enable billing and Places API (New), and review its request pricing/quotas. These Google account/billing steps require the account holder.
-2. Create a server API key restricted to Places API (New), with a suitable daily quota. Never put this key in browser code or Git.
-3. Confirm Quan Electrical’s Google Place ID against its name, website and supplied business listing.
-4. Store `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` as Cloudflare Pages production secrets, then redeploy. Use `wrangler pages secret put NAME --project-name quanelectrical` with stdin or the Cloudflare dashboard; do not place secrets in command arguments.
-5. Verify `/api/reviews` returns `available: true`, the correct business rating/count, review text and author/source attribution. Verify the live homepage replaces the initial fallback automatically.
-
-`/api/reviews` uses the official Places API and requests a selection of up to five reviews. It does not scrape Google or persist/cache API review content. The homepage fetches when the review area is approached. Google attribution and direct review/author links are preserved. Missing credentials/provider failures retain the dated pre-existing verified testimonials and a link to Google, without claiming a successful refresh. The owner performs no review maintenance after setup.
-
-Google attribution logos are unmodified official assets from https://developers.google.com/static/maps/documentation/images/Google_Maps_Attribution_Assets.zip.
-
-## Checks
-
-`npm test` runs authentication, repository publishing, private D1 draft and Google response tests. `npm run build` produces the static site. Browser checks should include private draft round trips, upload processing, version-verified social sharing, image export, and the automatic reviews success/fallback paths.
+This migration retains the approved Astro 5 / Cloudflare adapter 12 runtime. npm reports advisories in that older dependency tree. Image transformation endpoints use passthrough (no native Sharp at runtime); owner HTML/MDX, Astro actions, server islands and hydrated component rendering are not used. A framework-major upgrade is a separate compatibility project; do not run `npm audit fix --force` as part of this migration.

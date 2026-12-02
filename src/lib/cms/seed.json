@@ -1,0 +1,435 @@
+[
+  {
+    "id": "page:home",
+    "type": "page",
+    "slug": "home",
+    "data": {
+      "title": "Powering homes, businesses & industry",
+      "metaTitle": "Home",
+      "description": "Electrician Kilkenny & South East Ireland. Rewires, EICR, fuse board upgrades, EV charger installation, emergency callouts. Domestic, commercial & industrial. Free quote. Quan Electrical.",
+      "eyebrow": "Electrician Kilkenny & South East Ireland",
+      "intro": "Periodic inspections, full electrical installations, fault finding, fuse board upgrades, EV chargers, emergency lighting & emergency callouts. Domestic | Commercial | Industrial.",
+      "image": "",
+      "trust": "Reliable.\nProfessional.\nLocal.",
+      "primaryLabel": "Contact us today",
+      "primaryUrl": "/contact",
+      "secondaryLabel": "Our services",
+      "secondaryUrl": "/services",
+      "servicesHeading": "Our services",
+      "servicesIntro": "Periodic inspections, full electrical installations, fault finding & repairs, lighting & power, fuse board upgrades, EV chargers & emergency callouts.",
+      "featuredServices": [
+        "periodic-inspections",
+        "emergency-callouts",
+        "ev-charger-installations",
+        "fault-finding-repairs",
+        "full-electrical-installations",
+        "fuse-board-upgrades"
+      ],
+      "projectsHeading": "See our latest projects",
+      "ctaHeading": "Contact us today",
+      "ctaIntro": "Reliable. Professional. Local.\n\nCovering Kilkenny & surrounding areas. Free quotes. No obligation.",
+      "ctaLabel": "Contact us",
+      "ctaUrl": "/contact"
+    },
+    "sortOrder": 0,
+    "private": false
+  },
+  {
+    "id": "page:about",
+    "type": "page",
+    "slug": "about",
+    "data": {
+      "title": "Electrician Kilkenny & the South East",
+      "metaTitle": "About",
+      "description": "About Quan Electrical — qualified electrician Kilkenny & South East Ireland. Rewires, EICR, EV chargers, certified. Larry Quan, lead foreman. Free quote.",
+      "eyebrow": "Who we are",
+      "intro": "About Quan Electrical — your local electrical contractor",
+      "image": "/uploads/about.png",
+      "body": "Quan Electrical is your local electrician in Kilkenny and across the South East of Ireland. We deliver domestic rewires, EICR periodic inspections, consumer unit upgrades, EV charger installation, and commercial electrical work — all carried out by qualified electricians and fully certified.",
+      "sections": [
+        {
+          "heading": "Experience",
+          "body": "Larry has worked as a lead foreman on domestic, commercial, and industrial projects and has experience overseeing sites across Ireland. He has worked with various companies and brings that same standard of quality and reliability to every job we take on."
+        },
+        {
+          "heading": "What we offer",
+          "body": "From full house rewires and consumer unit upgrades to shop and office fit-outs, EV charger installation, and security lighting — we give clear quotes, tidy work, and proper certification. We're happy to work with homeowners, landlords, and contractors."
+        },
+        {
+          "heading": "Service area",
+          "body": "We are based in Kilkenny City and we service the South East of Ireland, Carlow, Kilkenny, Waterford, Tipperary, Kildare, Laois and Wexford. Get in touch for a free, no-obligation quote."
+        }
+      ],
+      "ctaLabel": "Get in touch",
+      "ctaUrl": "/contact"
+    },
+    "sortOrder": 0,
+    "private": false
+  },
+  {
+    "id": "page:services",
+    "type": "page",
+    "slug": "services",
+    "data": {
+      "title": "Electrical services in Kilkenny & the South East",
+      "metaTitle": "Services",
+      "description": "Electrical services Kilkenny & South East Ireland: EICR, rewires, fuse board upgrades, EV charger installation, fault finding, emergency electrician. Free quote. Quan Electrical.",
+      "eyebrow": "What we do",
+      "intro": "From EICR periodic inspections and house rewires to fuse board upgrades, EV charger installation, and emergency callouts. Domestic, commercial and industrial electrician across Kilkenny, Carlow, Waterford, Wexford, Tipperary, Kildare and Laois."
+    },
+    "sortOrder": 0,
+    "private": false
+  },
+  {
+    "id": "page:projects",
+    "type": "page",
+    "slug": "projects",
+    "data": {
+      "title": "Electrical projects in Kilkenny & the South East",
+      "metaTitle": "Projects",
+      "description": "Electrical project case studies — rewires, commercial, EV charger installation in Kilkenny & South East Ireland. Quan Electrical.",
+      "eyebrow": "Case studies",
+      "intro": "Recent domestic rewires, commercial electrical work and EV charger installations across Kilkenny, Carlow, Waterford, Wexford, Tipperary, Kildare and Laois."
+    },
+    "sortOrder": 0,
+    "private": false
+  },
+  {
+    "id": "page:faqs",
+    "type": "page",
+    "slug": "faqs",
+    "data": {
+      "title": "Electrician Kilkenny — frequently asked questions",
+      "metaTitle": "Faqs",
+      "description": "FAQs — electrician Kilkenny & South East Ireland. Rewires, EICR, EV charger installation, pricing, certification. Quan Electrical. Free quote.",
+      "eyebrow": "Help",
+      "intro": "Common questions about rewires, EICR, EV chargers, pricing and certification. Can't find what you need? Get a free quote."
+    },
+    "sortOrder": 0,
+    "private": false
+  },
+  {
+    "id": "page:contact",
+    "type": "page",
+    "slug": "contact",
+    "data": {
+      "title": "Get a free quote from your Kilkenny electrician",
+      "metaTitle": "Contact",
+      "description": "Contact Quan Electrical — electrician Kilkenny & South East Ireland. Free quote for rewires, EICR, EV chargers. Call, email or use the form. 089 216 1048.",
+      "eyebrow": "Get in touch",
+      "intro": "Free, no-obligation quote for rewires, EICR, EV chargers and all electrical work. Call, email or send a message — we cover Kilkenny and the South East.",
+      "formHeading": "Send a message",
+      "formIntro": "Fill in the form and we'll get back to you as soon as we can.",
+      "successMessage": "Thank you. Your message has been received. We will get back to you soon."
+    },
+    "sortOrder": 0,
+    "private": false
+  },
+  {
+    "id": "page:privacy",
+    "type": "page",
+    "slug": "privacy",
+    "data": {
+      "title": "Website privacy",
+      "metaTitle": "Privacy",
+      "description": "Quan Electrical website privacy",
+      "body": "Quan Electrical uses the details you provide through the contact form, email or WhatsApp to respond to your enquiry and discuss the work you request. Enquiry details are handled through our website hosting and email services.\n\n\n\n## Google reviews\n\nOur website can request customer reviews and business ratings from Google Maps Platform. Reviews remain the words of their authors. The website does not require you to sign in to Google to read them. Author images and links may be supplied by Google.\n\nGoogle Maps features are subject to the [Google Privacy Policy](https://policies.google.com/privacy) and [Google Maps Additional Terms of Service](https://www.google.com/help/terms_maps/). Following a Google review link takes you to Google.\n\n\n\n## Owner sign-in\n\nThe website admin uses email sign-in codes and secure sessions. Only authorised editors can access unpublished text and photographs. Drafts are stored privately in our website database and image storage. Publishing makes the selected content publicly available on this website.\n\n\n\n## Questions\n\nContact [info@quanelectrical.com](mailto:info@quanelectrical.com) about information you have supplied through this website."
+    },
+    "sortOrder": 0,
+    "private": false
+  },
+  {
+    "id": "page:terms",
+    "type": "page",
+    "slug": "terms",
+    "data": {
+      "title": "Website terms",
+      "metaTitle": "Terms",
+      "description": "Quan Electrical website terms",
+      "body": "This website provides information about Quan Electrical and examples of our work. Contact us to confirm the scope, availability and price of any service.\n\n\n\n## Google Maps reviews\n\nCustomer reviews and ratings supplied by Google Maps are third-party content. A selection of reviews may be displayed; follow the source links to read reviews on Google. Google review features are subject to the [Google Terms of Service](https://policies.google.com/terms) and [Google Maps Additional Terms of Service](https://www.google.com/help/terms_maps/).\n\nOur [website privacy information](/privacy) explains how enquiries and Google review features are handled.\n\n\n\n## Sharing projects\n\nSharing buttons prepare a link, message or email for you to review. A message or social post is sent only when you choose to send or publish it in the relevant service."
+    },
+    "sortOrder": 0,
+    "private": false
+  },
+  {
+    "id": "settings:global",
+    "type": "settings",
+    "slug": "global",
+    "data": {
+      "title": "Quan Electrical",
+      "tagline": "Powering homes, businesses & industry",
+      "phone": "089 216 1048",
+      "email": "info@quanelectrical.com",
+      "address": "Kilkenny, County Kilkenny, Ireland",
+      "openingHours": "Mon–Fri 8:00am – 6:00pm | Sat by appointment",
+      "facebook": "",
+      "instagram": "",
+      "linkedin": "https://ie.linkedin.com/in/larry-quan-5265b735",
+      "whatsapp": "https://wa.me/353892161048?text=Hi%2C%20I%27d%20like%20a%20free%20quote%20from%20Quan%20Electrical.",
+      "image": "",
+      "navigation": [
+        {
+          "href": "/",
+          "label": "Home",
+          "visible": true
+        },
+        {
+          "href": "/services",
+          "label": "Services",
+          "visible": true
+        },
+        {
+          "href": "/projects",
+          "label": "Projects",
+          "visible": true
+        },
+        {
+          "href": "/about",
+          "label": "About",
+          "visible": true
+        },
+        {
+          "href": "/faqs",
+          "label": "FAQs",
+          "visible": true
+        },
+        {
+          "href": "/contact",
+          "label": "Contact",
+          "visible": true
+        }
+      ]
+    },
+    "sortOrder": 0,
+    "private": false
+  },
+  {
+    "id": "service:periodic-inspections",
+    "type": "service",
+    "slug": "periodic-inspections",
+    "data": {
+      "title": "Periodic Inspections",
+      "summary": "Electrical installation condition reports and periodic testing for homes and businesses. Compliance and peace of mind.",
+      "image": "/uploads/periodic-inspections.png",
+      "body": "We carry out periodic inspection and testing of electrical installations for domestic and commercial properties across Kilkenny and surrounding areas. A periodic inspection (sometimes called an electrical condition report) checks the safety of your wiring, consumer unit, and circuits and identifies any defects or non-compliance.\n\n- Full periodic inspection and testing\n- Electrical Installation Condition Reports (EICR)\n- Domestic and commercial properties\n- Landlord and rental compliance\n- Pre-purchase or pre-rental checks\n- Certification and written report\n\nRecommended at least every 10 years for owner-occupied homes (or 5 years for rental properties). Often required by insurers, letting agents, or when selling. Contact us for a quote.",
+      "pricingNotes": "Competitive rates. Certificates provided. Often required for insurance, rentals, and sales."
+    },
+    "sortOrder": 0,
+    "private": false
+  },
+  {
+    "id": "service:emergency-callouts",
+    "type": "service",
+    "slug": "emergency-callouts",
+    "data": {
+      "title": "Emergency Callouts Available",
+      "summary": "When you need an electrician urgently, we're here. Emergency callouts for domestic and commercial customers.",
+      "image": "/uploads/emergency-callouts.png",
+      "body": "When the power's out, something's tripping, or you have an electrical emergency, give us a call. We offer emergency callouts for domestic and commercial customers across Kilkenny and surrounding areas.\n\n- No power or partial supply loss\n- Tripping that won't reset\n- Burning smell or sparking\n- Post-flood or storm damage\n- Urgent fault finding and repair\n\nCall **089 216 1048** and we'll do our best to attend. There may be a call-out charge outside normal hours — we'll confirm when you ring.",
+      "pricingNotes": "Call 089 216 1048. We'll do our best to attend when you need us."
+    },
+    "sortOrder": 1,
+    "private": false
+  },
+  {
+    "id": "service:ev-charger-installations",
+    "type": "service",
+    "slug": "ev-charger-installations",
+    "data": {
+      "title": "EV Charger Installations",
+      "summary": "Home and workplace electric vehicle charging point installation. Approved installer — SEAI grant support available.",
+      "image": "/uploads/ev-charger-installations.png",
+      "body": "We install electric vehicle charging points for homes and businesses across Kilkenny and the southeast. As an approved installer, we ensure correct sizing, safe wiring, and compatibility with your vehicle and tariff — and we can help with SEAI grant applications.\n\n- Home EV chargers (single and three-phase)\n- Workplace and fleet charging\n- Smart charging and load management\n- SEAI grant application support\n- Full certification\n\nGet in touch for a site survey and a fixed-price quote.",
+      "pricingNotes": "SEAI grant support available for home chargers. Fixed-price quotes."
+    },
+    "sortOrder": 2,
+    "private": false
+  },
+  {
+    "id": "service:fault-finding-repairs",
+    "type": "service",
+    "slug": "fault-finding-repairs",
+    "data": {
+      "title": "Fault Finding & Repairs",
+      "summary": "Fast, reliable fault finding and electrical repairs. Tripping circuits, no power, faulty lights or sockets — we'll fix it.",
+      "image": "/uploads/fault-finding-repairs.png",
+      "body": "When something goes wrong — tripping breakers, no power, flickering lights, or faulty sockets — we'll find the cause and fix it. We carry out fault finding and repairs for homes and businesses across Kilkenny and the southeast.\n\n- Circuit fault finding and repair\n- Tripping RCDs and breakers\n- No power or partial power loss\n- Faulty sockets and switches\n- Lighting faults\n- Consumer unit issues\n\nWe work efficiently and explain what we find before carrying out any repairs. Get in touch for a call-out or scheduled visit.",
+      "pricingNotes": "Transparent pricing. We'll explain the issue and fix before you pay."
+    },
+    "sortOrder": 3,
+    "private": false
+  },
+  {
+    "id": "service:full-electrical-installations",
+    "type": "service",
+    "slug": "full-electrical-installations",
+    "data": {
+      "title": "Full Electrical Installations",
+      "summary": "Complete electrical installations for new builds, extensions, and renovations. Domestic, commercial & industrial.",
+      "image": "/uploads/full-electrical-installations.png",
+      "body": "We provide full electrical installations for new builds, extensions, renovations, and commercial fit-outs across Kilkenny and surrounding areas. From domestic rewires to commercial and industrial projects, we deliver safe, compliant work with full certification.\n\n- New build wiring and distribution\n- House rewires and upgrades\n- Commercial and industrial installations\n- Extensions and renovations\n- Consumer unit and circuit design\n- Certification and compliance\n\nAll work is carried out by qualified electricians to Irish standards. Contact us for a free quote.",
+      "pricingNotes": "Free quotes. Fixed pricing for full installations."
+    },
+    "sortOrder": 4,
+    "private": false
+  },
+  {
+    "id": "service:fuse-board-upgrades",
+    "type": "service",
+    "slug": "fuse-board-upgrades",
+    "data": {
+      "title": "Fuse Board Upgrades",
+      "summary": "Consumer unit upgrades with RCD/RCBO protection. Essential for safety and compliance in older properties.",
+      "image": "/uploads/fuse-board-upgrades.png",
+      "body": "Older fuse boards often lack the RCD protection required by current regulations. We upgrade consumer units (fuse boards) to modern standards, improving safety and meeting compliance for insurance, sales, and rentals.\n\n- Consumer unit replacement\n- RCD and RCBO protection\n- Full testing and certification\n- Minimal disruption\n- Compliance certificates\n\nWe'll assess your current board and provide a clear quote. Upgrades are typically completed in a single visit. Contact us for a free assessment.",
+      "pricingNotes": "Often required for insurance and when selling or renting. Free quotes."
+    },
+    "sortOrder": 5,
+    "private": false
+  },
+  {
+    "id": "service:lighting-power-solutions",
+    "type": "service",
+    "slug": "lighting-power-solutions",
+    "data": {
+      "title": "Lighting & Power Solutions",
+      "summary": "Indoor and outdoor lighting design, installation, and power solutions for homes and businesses.",
+      "image": "/uploads/lighting-power-solutions.png",
+      "body": "We design and install lighting and power solutions for domestic and commercial clients. Whether you need new sockets, upgraded lighting, LED installations, or a full lighting scheme, we deliver tidy, compliant work.\n\n- Indoor lighting (LED, downlights, pendants)\n- Outdoor and security lighting\n- New sockets and power circuits\n- Lighting design and layout\n- Emergency lighting (commercial)\n- Smart lighting and controls\n\nCovering Kilkenny and surrounding areas. Free quotes and fixed pricing where possible.",
+      "pricingNotes": "From single fittings to full lighting schemes."
+    },
+    "sortOrder": 6,
+    "private": false
+  },
+  {
+    "id": "project:barber-shop-kilkenny",
+    "type": "project",
+    "slug": "barber-shop-kilkenny",
+    "data": {
+      "title": "Barber Shop Full Rewire — Kilkenny City",
+      "location": "Kilkenny City",
+      "date": "",
+      "category": "",
+      "body": "We completed a full rewire and consumer unit upgrade for a busy barber shop on High Street. The existing installation was outdated and couldn’t support the new chair motors, lighting, and music system. We ran new circuits, installed a modern consumer unit with RCD protection, and added dedicated circuits for the back-room equipment. The job was completed over a weekend to minimise disruption. The client now has a fully certified installation and peace of mind for insurance and safety.",
+      "problem": "Old wiring, no RCD protection, and insufficient circuits for new equipment.",
+      "solution": "",
+      "photos": [
+        {
+          "src": "https://picsum.photos/seed/barber1/800/500",
+          "caption": "Before",
+          "alt": "Barber Shop Full Rewire — Kilkenny City"
+        },
+        {
+          "src": "https://picsum.photos/seed/barber2/800/500",
+          "caption": "After",
+          "alt": "Barber Shop Full Rewire — Kilkenny City"
+        }
+      ],
+      "featured": false
+    },
+    "sortOrder": 0,
+    "private": false
+  },
+  {
+    "id": "project:farm-ev-charger",
+    "type": "project",
+    "slug": "farm-ev-charger",
+    "data": {
+      "title": "Farm EV Charging — Castlecomer",
+      "location": "Castlecomer, County Kilkenny",
+      "date": "",
+      "category": "",
+      "body": "We installed a 22 kW three-phase EV charging point at a working farm near Castlecomer. The supply was already three-phase, so we added a dedicated circuit from the main distribution board, installed the charger on a sturdy post near the yard, and supported the client with the SEAI grant application. The installation is certified and ready for current and future vehicles.",
+      "problem": "Farmer needed a reliable EV charger for a new electric van, with future-proof capacity.",
+      "solution": "",
+      "photos": [
+        {
+          "src": "https://picsum.photos/seed/evfarm1/800/500",
+          "caption": "Before",
+          "alt": "Farm EV Charging — Castlecomer"
+        },
+        {
+          "src": "https://picsum.photos/seed/evfarm2/800/500",
+          "caption": "After",
+          "alt": "Farm EV Charging — Castlecomer"
+        }
+      ],
+      "featured": false
+    },
+    "sortOrder": 1,
+    "private": false
+  },
+  {
+    "id": "project:period-home-rewire",
+    "type": "project",
+    "slug": "period-home-rewire",
+    "data": {
+      "title": "Period Home Rewire — Thomastown",
+      "location": "Thomastown",
+      "date": "",
+      "category": "",
+      "body": "A full rewire of a period property in Thomastown, including a new consumer unit, rewiring of both floors, and preparation for a new kitchen and bathroom. We worked around the existing layout where possible and used minimal chase work to protect the character of the building. All work is certified and the client now has USB sockets, improved lighting circuits, and RCD protection throughout.",
+      "problem": "1930s house with original wiring; owner wanted a full rewire before renovating the kitchen and bathrooms.",
+      "solution": "",
+      "photos": [
+        {
+          "src": "https://picsum.photos/seed/period1/800/500",
+          "caption": "Before",
+          "alt": "Period Home Rewire — Thomastown"
+        },
+        {
+          "src": "https://picsum.photos/seed/period2/800/500",
+          "caption": "After",
+          "alt": "Period Home Rewire — Thomastown"
+        }
+      ],
+      "featured": false
+    },
+    "sortOrder": 2,
+    "private": false
+  },
+  {
+    "id": "faq:certification",
+    "type": "faq",
+    "slug": "certification",
+    "data": {
+      "title": "Will I get certification for the work?",
+      "body": "Yes. All our work is carried out by qualified electricians and we provide the appropriate certification (e.g. completion certificates, test results) for domestic and commercial jobs. This is important for insurance, compliance, and when selling or renting a property."
+    },
+    "sortOrder": 0,
+    "private": false
+  },
+  {
+    "id": "faq:emergency-callout",
+    "type": "faq",
+    "slug": "emergency-callout",
+    "data": {
+      "title": "Do you do emergency call-outs?",
+      "body": "We offer emergency call-outs for commercial clients and can sometimes accommodate urgent domestic jobs. Call us and we’ll do our best to attend. There may be a call-out charge outside normal hours — we’ll confirm this when you ring."
+    },
+    "sortOrder": 1,
+    "private": false
+  },
+  {
+    "id": "faq:ev-grant",
+    "type": "faq",
+    "slug": "ev-grant",
+    "data": {
+      "title": "Is there a grant for home EV chargers?",
+      "body": "Yes. The SEAI (Sustainable Energy Authority of Ireland) offers a grant for home EV charger installation. We can advise on eligibility and help with the application. The grant reduces the cost of a qualified installation. Contact us for a quote and grant guidance."
+    },
+    "sortOrder": 2,
+    "private": false
+  },
+  {
+    "id": "faq:how-much-rewire",
+    "type": "faq",
+    "slug": "how-much-rewire",
+    "data": {
+      "title": "How much does a full rewire cost?",
+      "body": "Costs depend on the size of the property, number of circuits, and access. We provide free, no-obligation quotes after a site visit. As a guide, a typical three-bedroom house rewire in Kilkenny might range from €X,XXX to €X,XXX including a new consumer unit and certification. We’ll give you a fixed price before any work starts."
+    },
+    "sortOrder": 3,
+    "private": false
+  }
+]

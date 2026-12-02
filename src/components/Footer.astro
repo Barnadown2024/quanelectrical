@@ -6,7 +6,7 @@ interface Props {
 	email: string;
 	address: string;
 	openingHours: string;
-	social: { facebook?: string; linkedin?: string };
+	social: { facebook?: string; instagram?:string; linkedin?: string };
 }
 
 const { siteTitle, tagline, phone, email, address, openingHours, social } = Astro.props;
@@ -39,10 +39,8 @@ const { siteTitle, tagline, phone, email, address, openingHours, social } = Astr
 			<h3 class="text-xs font-semibold uppercase tracking-wider text-amber-400/90">Hours</h3>
 			<p class="mt-4 text-sm text-slate-400">{openingHours}</p>
 			<h3 class="mt-6 text-xs font-semibold uppercase tracking-wider text-amber-400/90">Follow</h3>
-			<div class="mt-4 flex gap-4">
-				{social?.linkedin && (
-					<a href={social.linkedin} target="_blank" rel="noopener noreferrer" class="inline-block min-h-[44px] py-2 leading-normal transition hover:text-amber-400">LinkedIn</a>
-				)}
+			<div class="mt-4 flex flex-wrap gap-4">
+                {['facebook','instagram','linkedin'].map(key=>social?.[key]&&<a href={social[key]} target="_blank" rel="noopener noreferrer" class="inline-block min-h-[44px] py-2 leading-normal transition hover:text-amber-400">{key==='linkedin'?'LinkedIn':key[0].toUpperCase()+key.slice(1)}</a>)}
 			</div>
 		</div>
 	</div>
@@ -52,4 +50,5 @@ const { siteTitle, tagline, phone, email, address, openingHours, social } = Astr
 			<a href="/sitemap-index.xml" class="ml-2 text-slate-500 underline decoration-slate-600 hover:text-amber-400 hover:decoration-amber-400">Sitemap</a>
 		</p>
 	</div>
+<div class="mx-auto max-w-7xl px-4 pb-6 text-sm"><a href="/admin/" class="text-slate-400 hover:text-white">Admin login</a></div>
 </footer>

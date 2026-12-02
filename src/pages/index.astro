@@ -1,114 +1,26 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GoogleReviews from '../components/GoogleReviews.astro';
-import { getImage } from 'astro:assets';
-import { getCollection } from 'astro:content';
-import ogImage from '../assets/og-image.jpg';
-
-const allServices = await getCollection('services');
-// Periodic Inspections first, then the rest (alphabetically by id); take first 6 for home summary
-const servicesSorted = [
-	...allServices.filter((s) => s.id === 'periodic-inspections'),
-	...allServices.filter((s) => s.id !== 'periodic-inspections').sort((a, b) => a.id.localeCompare(b.id)),
-];
-const featuredServices = servicesSorted.slice(0, 6);
-const featuredProjects = (await getCollection('projects')).filter(p => p.data.status !== 'draft' && p.data.featured).sort((a,b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0)).slice(0,3);
-
-const ogOptimized = getImage({ src: ogImage, width: 1200, height: 630 });
+import ContentCards from '../components/ContentCards.astro';
+import {page,collection} from '../lib/cms/public.js';
+import {renderBody} from '../lib/cms/render.js';
+const data=await page(Astro.locals,'home');
+const services=await collection(Astro.locals,'service');
+const featured=data.featuredServices?.length?data.featuredServices.map(id=>services.find(s=>s.slug===id)).filter(Boolean):services.slice(0,6);
+const projects=(await collection(Astro.locals,'project')).filter(p=>p.data.featured).slice(0,3);
 ---
-
-<BaseLayout title="Home" description="Electrician Kilkenny & South East Ireland. Rewires, EICR, fuse board upgrades, EV charger installation, emergency callouts. Domestic, commercial & industrial. Free quote. Quan Electrical." image={ogOptimized.src}>
-	<!-- Hero — full impact -->
-	<section class="relative overflow-hidden bg-slate-900">
-		<div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(251,191,36,0.15),transparent)]" aria-hidden="true"></div>
-		<div class="absolute inset-0 bg-[linear-gradient(to_right,#3341550a_1px,transparent_1px),linear-gradient(to_bottom,#3341550a_1px,transparent_1px)] bg-[size:4rem_4rem]" aria-hidden="true"></div>
-		<div class="container relative mx-auto px-4 py-16 sm:px-6 sm:py-24 md:py-32 lg:px-8">
-			<div class="max-w-3xl">
-				<p class="font-heading text-sm font-semibold uppercase tracking-[0.2em] text-amber-400">Electrician Kilkenny & South East Ireland</p>
-				<h1 class="font-heading mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
-					Powering homes,<br />businesses & industry
-				</h1>
-				<p class="mt-5 text-base text-slate-300 sm:mt-6 sm:text-lg md:text-xl">
-					Periodic inspections, full electrical installations, fault finding, fuse board upgrades, EV chargers, emergency lighting & emergency callouts. Domestic | Commercial | Industrial.
-				</p>
-				<p class="mt-4 flex flex-wrap gap-4 text-slate-400">
-					<span class="font-medium text-amber-400/90">Reliable.</span>
-					<span class="font-medium text-amber-400/90">Professional.</span>
-					<span class="font-medium text-amber-400/90">Local.</span>
-				</p>
-				<div class="mt-10 flex flex-col gap-3 sm:mt-12 sm:flex-row sm:flex-wrap sm:gap-4">
-					<a href="/contact" class="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-amber-500 px-6 py-3.5 font-heading text-base font-semibold text-slate-900 shadow-lg shadow-amber-500/25 transition hover:bg-amber-400 active:bg-amber-400 sm:px-8 sm:py-4">
-						Contact us today
-					</a>
-					<a href="/services" class="inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-slate-500/50 px-6 py-3.5 font-heading text-base font-semibold text-white transition hover:border-amber-400/50 hover:text-amber-400 active:border-amber-400/50 active:text-amber-400 sm:px-8 sm:py-4">
-						Our services
-					</a>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!-- Services — refined cards -->
-	<section class="py-12 sm:py-20 md:py-28">
-		<div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-			<div class="max-w-2xl">
-				<p class="font-heading text-sm font-semibold uppercase tracking-wider text-amber-600">What we do</p>
-				<h2 class="font-heading mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl">Our services</h2>
-				<p class="mt-4 text-lg text-slate-600">
-					Periodic inspections, full electrical installations, fault finding & repairs, lighting & power, fuse board upgrades, EV chargers & emergency callouts.
-				</p>
-			</div>
-			<div class="mt-10 grid gap-6 sm:mt-16 sm:gap-8 sm:grid-cols-2 lg:grid-cols-3">
-				{featuredServices.map((service, i) => (
-					<a href={`/services/${service.id}`} class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-amber-200 hover:shadow-xl hover:shadow-amber-500/5">
-						<div class="aspect-[4/3] overflow-hidden">
-							{service.data.image && (
-								<img
-									src={service.data.image}
-									alt={`${service.data.title} — Quan Electrical, Kilkenny`}
-									width={800}
-									height={500}
-									class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-									loading={i === 0 ? 'eager' : 'lazy'}
-									fetchpriority={i === 0 ? 'high' : undefined}
-									decoding="async"
-								/>
-							)}
-							<div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" aria-hidden="true"></div>
-						</div>
-						<div class="p-6">
-							<h3 class="font-heading text-xl font-semibold text-slate-900 group-hover:text-amber-700 transition">{service.data.title}</h3>
-							<p class="mt-2 text-slate-600 line-clamp-2 text-sm leading-relaxed">{service.data.summary}</p>
-							<span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-amber-600 group-hover:gap-2 transition-all">
-								Learn more
-								<span aria-hidden="true">→</span>
-							</span>
-						</div>
-					</a>
-				))}
-			</div>
-			<div class="mt-14 text-center">
-				<a href="/services" class="inline-flex items-center gap-2 font-semibold text-amber-600 hover:text-amber-700">
-					View all services
-					<span aria-hidden="true">→</span>
-				</a>
-			</div>
-		</div>
-	</section>
-
-	{featuredProjects.length > 0 && <section class="py-12 sm:py-20"><div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><p class="font-heading text-sm font-semibold uppercase tracking-wider text-amber-600">Recent work</p><h2 class="font-heading mt-2 text-3xl font-bold text-slate-900">See our latest projects</h2><div class="mt-8 grid gap-6 md:grid-cols-3">{featuredProjects.map(project=><a href={`/projects/${project.id}/`} class="overflow-hidden rounded-2xl border border-slate-200 bg-white"><img src={project.data.gallery[0]?.src || project.data.afterImage || project.data.beforeImage} alt={project.data.gallery[0]?.alt || project.data.title} width="800" height="500" loading="lazy" class="aspect-video w-full object-cover"/><div class="p-6"><p class="text-sm text-amber-700">{project.data.location}</p><h3 class="font-heading mt-2 text-xl font-semibold">{project.data.title}</h3></div></a>)}</div></div></section>}
-	<GoogleReviews />
-
-	<!-- CTA — bold close -->
-	<section class="py-12 sm:py-20 md:py-28">
-		<div class="container mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-			<h2 class="font-heading text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl">Contact us today</h2>
-			<p class="mt-4 text-base font-semibold text-slate-700 sm:text-lg">Reliable. Professional. Local.</p>
-			<p class="mt-2 text-slate-600">Covering Kilkenny & surrounding areas. Free quotes. No obligation.</p>
-			<div class="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4">
-				<a href="/contact" class="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-amber-500 px-6 py-3.5 font-heading font-semibold text-slate-900 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400 active:bg-amber-400 sm:px-8 sm:py-4">Contact us</a>
-				<a href="/projects" class="inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-slate-300 px-6 py-3.5 font-heading font-semibold text-slate-700 transition hover:border-amber-400 hover:text-amber-700 active:border-amber-400 active:text-amber-700 sm:px-8 sm:py-4">View our work</a>
-			</div>
-		</div>
-	</section>
+<BaseLayout title={data.metaTitle||data.title} description={data.description} image={data.image}>
+ <section class="relative overflow-hidden bg-slate-900">
+ {data.image&&<img src={data.image} alt="" width="1600" height="900" class="absolute inset-0 h-full w-full object-cover opacity-25" />}
+ <div class="container relative mx-auto px-4 py-20 sm:px-6 sm:py-28 lg:px-8"><div class="max-w-3xl">
+ <p class="font-heading text-sm font-semibold uppercase tracking-[0.2em] text-amber-400">{data.eyebrow}</p>
+ <h1 class="font-heading mt-4 whitespace-pre-line text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">{data.title}</h1>
+ <p class="mt-6 text-lg text-slate-300">{data.intro}</p>
+ <div class="mt-5 flex flex-wrap gap-5 text-amber-400">{data.trust?.split('\n').filter(Boolean).map(t=><span>{t}</span>)}</div>
+ <div class="mt-10 flex flex-wrap gap-4">{data.primaryLabel&&<a class="rounded-xl bg-amber-500 px-7 py-4 font-semibold text-slate-900" href={data.primaryUrl}>{data.primaryLabel}</a>}{data.secondaryLabel&&<a class="rounded-xl border border-slate-500 px-7 py-4 font-semibold text-white" href={data.secondaryUrl}>{data.secondaryLabel}</a>}</div>
+ </div></div></section>
+ <section class="px-4 py-16 sm:px-6 sm:py-24"><div class="mx-auto max-w-7xl"><h2 class="font-heading text-3xl font-bold">{data.servicesHeading}</h2><p class="mt-4 max-w-3xl text-lg text-slate-600">{data.servicesIntro}</p><ContentCards records={featured}/><a href="/services/" class="mt-8 inline-block font-semibold text-amber-700">View all services</a></div></section>
+ {projects.length>0&&<section class="px-4 py-12 sm:px-6"><div class="mx-auto max-w-7xl"><h2 class="font-heading text-3xl font-bold">{data.projectsHeading}</h2><ContentCards records={projects}/></div></section>}
+ <GoogleReviews/>
+ <section class="px-4 py-20 text-center"><div class="mx-auto max-w-3xl"><h2 class="font-heading text-3xl font-bold">{data.ctaHeading}</h2><div class="prose prose-slate mx-auto mt-5" set:html={renderBody(data.ctaIntro)}/>{data.ctaLabel&&<a href={data.ctaUrl} class="mt-8 inline-block rounded-xl bg-amber-500 px-8 py-4 font-semibold text-slate-900">{data.ctaLabel}</a>}<a href="/projects/" class="ml-4 mt-8 inline-block rounded-xl border border-slate-300 px-8 py-4 font-semibold">View our work</a></div></section>
 </BaseLayout>

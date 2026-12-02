@@ -1,58 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
-
-const projects = (await getCollection('projects'))
-	.filter(project => project.data.status !== 'draft')
-	.sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
+import PageIntro from '../../components/PageIntro.astro';
+import ContentCards from '../../components/ContentCards.astro';
+import {page,collection} from '../../lib/cms/public.js';
+const data=await page(Astro.locals,'projects');
+const records=await collection(Astro.locals,'project');
 ---
-
-<BaseLayout title="Projects" description="Electrical project case studies — rewires, commercial, EV charger installation in Kilkenny & South East Ireland. Quan Electrical.">
-	<section class="py-20 md:py-28">
-		<div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-			<div class="max-w-2xl">
-				<p class="font-heading text-sm font-semibold uppercase tracking-wider text-amber-600">Case studies</p>
-				<h1 class="font-heading mt-2 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">Electrical projects in Kilkenny & the South East</h1>
-				<p class="mt-4 text-lg text-slate-600">
-					Recent domestic rewires, commercial electrical work and EV charger installations across Kilkenny, Carlow, Waterford, Wexford, Tipperary, Kildare and Laois.
-				</p>
-			</div>
-			<div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-				{projects.map((project) => (
-					<article class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-amber-200 hover:shadow-xl">
-						<a href={`/projects/${project.id}`} class="block aspect-video overflow-hidden">
-							<img
-								src={project.data.gallery[0]?.src ?? project.data.afterImage ?? project.data.beforeImage ?? '/uploads/full-electrical-installations.png'}
-								alt={`${project.data.title} — Quan Electrical`}
-								width={800}
-								height={450}
-								class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-								loading="lazy"
-								decoding="async"
-							/>
-						</a>
-						<div class="p-6">
-							{project.data.location && (
-								<p class="text-sm font-medium text-amber-600">{project.data.location}</p>
-							)}
-							<h2 class="font-heading mt-2 text-xl font-semibold text-slate-900 group-hover:text-amber-700 transition">
-								<a href={`/projects/${project.id}`}>{project.data.title}</a>
-							</h2>
-							{project.data.tags && project.data.tags.length > 0 && (
-								<div class="mt-3 flex flex-wrap gap-2">
-									{project.data.tags.map((tag) => (
-										<span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">{tag}</span>
-									))}
-								</div>
-							)}
-							<a href={`/projects/${project.id}`} class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-amber-600 group-hover:gap-2 transition-all">
-								Read case study
-								<span aria-hidden="true">→</span>
-							</a>
-						</div>
-					</article>
-				))}
-			</div>
-		</div>
-	</section>
+<BaseLayout title={data.metaTitle||data.title} description={data.description}>
+ <section class="px-4 py-20 sm:px-6"><div class="mx-auto max-w-7xl"><PageIntro data={data}/><ContentCards records={records}/></div></section>
 </BaseLayout>

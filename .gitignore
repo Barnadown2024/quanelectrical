@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Local runtime and private scratch
+.wrangler/
+.dev.vars
+.superpowers/

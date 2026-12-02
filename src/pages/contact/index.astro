@@ -1,17 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import settings from '../../data/settings.json';
+import {page,siteSettings} from '../../lib/cms/public.js';
+const settings=await siteSettings(Astro.locals);
+const data=await page(Astro.locals,'contact');
 ---
 
-<BaseLayout title="Contact" description="Contact Quan Electrical — electrician Kilkenny & South East Ireland. Free quote for rewires, EICR, EV chargers. Call, email or use the form. 089 216 1048.">
+<BaseLayout title={data.metaTitle||data.title} description={data.description}>
 	<section class="py-20 md:py-28">
 		<div class="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
 			<div class="max-w-2xl">
-				<p class="font-heading text-sm font-semibold uppercase tracking-wider text-amber-600">Get in touch</p>
-				<h1 class="font-heading mt-2 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">Get a free quote from your Kilkenny electrician</h1>
-				<p class="mt-4 text-lg text-slate-600">
-					Free, no-obligation quote for rewires, EICR, EV chargers and all electrical work. Call, email or send a message — we cover Kilkenny and the South East.
-				</p>
+				<p class="font-heading text-sm font-semibold uppercase tracking-wider text-amber-600">{data.eyebrow}</p>
+				<h1 class="font-heading mt-2 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">{data.title}</h1>
+				<p class="mt-4 text-lg text-slate-600">{data.intro}</p>
 			</div>
 
 			<div class="mt-16 grid gap-12 lg:grid-cols-2">
@@ -70,12 +70,12 @@ import settings from '../../data/settings.json';
 				</div>
 
 				<div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-8">
-					<h2 class="font-heading text-xl font-semibold text-slate-900">Send a message</h2>
+					<h2 class="font-heading text-xl font-semibold text-slate-900">{data.formHeading}</h2>
 					<p class="mt-2 text-sm text-slate-600">
-						Fill in the form and we'll get back to you as soon as we can.
+						{data.formIntro}
 					</p>
 					<div id="form-feedback" class="mt-4 hidden rounded-xl border px-4 py-3 text-sm" role="alert" aria-live="polite"></div>
-					<form id="contact-form" class="mt-6 space-y-5" action="/api/contact" method="post">
+					<form data-success-message={data.successMessage} id="contact-form" class="mt-6 space-y-5" action="/api/contact" method="post">
 						<div>
 							<label for="name" class="block text-sm font-medium text-slate-700">Name</label>
 							<input type="text" id="name" name="name" required class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20" />
@@ -103,6 +103,7 @@ import settings from '../../data/settings.json';
 </BaseLayout>
 
 <script>
+ import {contactSuccessMessage} from '../../lib/cms/messages.js';
 	document.getElementById('contact-form')?.addEventListener('submit', async (e) => {
 		e.preventDefault();
 		const form = e.target;
@@ -147,10 +148,7 @@ import settings from '../../data/settings.json';
 			feedback.classList.remove('hidden');
 			if (data.success) {
 				feedback.classList.add('border-green-200', 'bg-green-50', 'text-green-800');
-				let msg = data.message || 'Thank you. Your message has been sent.';
-				if (data.notificationSent === false) {
-					msg += ' (No email alert was sent to the team — check Cloudflare/Resend settings.)';
-				}
+				const msg = contactSuccessMessage(form.dataset.successMessage, data.message);
 				feedback.textContent = msg;
 				form.reset();
 			} else {

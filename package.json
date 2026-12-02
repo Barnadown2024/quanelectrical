@@ -4,22 +4,26 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/build.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "test": "node --test tests/*.test.js"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^12.6.13",
     "@astrojs/mdx": "^4.3.13",
     "@astrojs/sitemap": "^3.7.0",
+    "@cf-wasm/photon": "^0.4.0",
     "astro": "^5.17.1",
-    "js-yaml": "^4.3.2"
+    "js-yaml": "^4.3.2",
+    "markdown-it": "^14.3.3"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.2.1",
     "autoprefixer": "^10.4.27",
     "postcss": "^8.5.6",
-    "tailwindcss": "^4.2.1"
+    "tailwindcss": "^4.2.1",
+    "wrangler": "^4.170.0"
   }
 }

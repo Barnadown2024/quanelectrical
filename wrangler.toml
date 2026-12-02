@@ -4,6 +4,7 @@
 
 name = "quanelectrical"
 compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = "dist"
 
 # D1: contact form submissions. Create DB then run migration:
@@ -27,3 +28,8 @@ database_id = "12b64c1e-8983-4983-8a78-8d36cb2ba461"
 #   GITHUB_CLIENT_ID   - from GitHub OAuth App (Settings > Developer settings > OAuth Apps > New)
 #   GITHUB_CLIENT_SECRET - from same OAuth App (mark as Secret in Cloudflare)
 # In the GitHub OAuth App set Authorization callback URL to: https://quanelectrical.com/api/callback
+
+# Private photographs. Public access is controlled by /media/:id.
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "quanelectrical-media"

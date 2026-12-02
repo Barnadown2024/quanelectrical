@@ -3,18 +3,19 @@ interface Props {
 	siteTitle: string;
 	phone: string;
 	email: string;
+ navigation?: {href:string;label:string;visible?:boolean}[];
 }
 
-const { siteTitle, phone, email } = Astro.props;
+const { siteTitle, phone, email, navigation } = Astro.props;
 
-const navLinks = [
+const navLinks = (navigation || [
 	{ href: '/', label: 'Home' },
 	{ href: '/services', label: 'Services' },
 	{ href: '/projects', label: 'Projects' },
 	{ href: '/about', label: 'About' },
 	{ href: '/faqs', label: 'FAQs' },
 	{ href: '/contact', label: 'Contact' },
-];
+]).filter(link=>link.visible!==false);
 ---
 
 <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-stone-50/95 backdrop-blur-md" id="site-header">

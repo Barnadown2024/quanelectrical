@@ -1,46 +1,8 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';import PageIntro from '../../components/PageIntro.astro';
+import {page} from '../../lib/cms/public.js';import {renderBody} from '../../lib/cms/render.js';
+const data=await page(Astro.locals,'about');
 ---
-
-<BaseLayout title="About" description="About Quan Electrical — qualified electrician Kilkenny & South East Ireland. Rewires, EICR, EV chargers, certified. Larry Quan, lead foreman. Free quote.">
-	<section class="py-20 md:py-28">
-		<div class="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-			<div class="max-w-2xl">
-				<p class="font-heading text-sm font-semibold uppercase tracking-wider text-amber-600">Who we are</p>
-				<h1 class="font-heading mt-2 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">Electrician Kilkenny & the South East</h1>
-				<p class="mt-2 text-lg text-slate-600">About Quan Electrical — your local electrical contractor</p>
-			</div>
-			<div class="mt-10 overflow-hidden rounded-2xl border border-slate-200 shadow-xl">
-				<img
-					src="/uploads/about.png"
-					alt="Quan Electrical — Kilkenny & the Southeast"
-					width={1200}
-					height={600}
-					class="aspect-[2/1] w-full object-cover"
-					loading="eager"
-					decoding="async"
-				/>
-			</div>
-			<div class="prose prose-slate prose-lg mt-14 max-w-none">
-				<p class="text-xl leading-relaxed text-slate-600">
-					Quan Electrical is your local electrician in Kilkenny and across the South East of Ireland. We deliver domestic rewires, EICR periodic inspections, consumer unit upgrades, EV charger installation, and commercial electrical work — all carried out by qualified electricians and fully certified.
-				</p>
-				<h2 class="font-heading mt-14 text-2xl font-bold text-slate-900">Experience</h2>
-				<p class="text-slate-600">
-					Larry has worked as a lead foreman on domestic, commercial, and industrial projects and has experience overseeing sites across Ireland. He has worked with various companies and brings that same standard of quality and reliability to every job we take on.
-				</p>
-				<h2 class="font-heading mt-10 text-2xl font-bold text-slate-900">What we offer</h2>
-				<p class="text-slate-600">
-					From full house rewires and consumer unit upgrades to shop and office fit-outs, EV charger installation, and security lighting — we give clear quotes, tidy work, and proper certification. We're happy to work with homeowners, landlords, and contractors.
-				</p>
-				<h2 class="font-heading mt-10 text-2xl font-bold text-slate-900">Service area</h2>
-				<p class="text-slate-600">
-					We are based in Kilkenny City and we service the South East of Ireland, Carlow, Kilkenny, Waterford, Tipperary, Kildare, Laois and Wexford. Get in touch for a free, no-obligation quote.
-				</p>
-			</div>
-			<p class="mt-14">
-				<a href="/contact" class="inline-flex rounded-xl bg-amber-500 px-8 py-4 font-heading font-semibold text-slate-900 shadow-sm transition hover:bg-amber-400">Get in touch</a>
-			</p>
-		</div>
-	</section>
+<BaseLayout title={data.metaTitle||data.title} description={data.description} image={data.image}>
+ <section class="px-4 py-20 sm:px-6"><div class="mx-auto max-w-4xl"><PageIntro data={data}/>{data.image&&<img src={data.image} alt={data.title} width="1200" height="600" class="mt-10 aspect-[2/1] w-full rounded-2xl object-cover shadow-xl"/>}<div class="prose prose-slate prose-lg mt-12 max-w-none" set:html={renderBody(data.body)}/>{data.sections?.map(s=><section class="mt-10"><h2 class="font-heading text-2xl font-bold">{s.heading}</h2><div class="prose prose-slate prose-lg mt-4 max-w-none" set:html={renderBody(s.body)}/></section>)}{data.ctaLabel&&<a href={data.ctaUrl} class="mt-10 inline-block rounded-xl bg-amber-500 px-8 py-4 font-semibold">{data.ctaLabel}</a>}</div></section>
 </BaseLayout>

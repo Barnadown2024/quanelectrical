@@ -89,3 +89,7 @@ Keep the already implemented official Places API route, author attribution, sour
 Builder chooses focused module/file boundaries, exact schema and endpoint names, editor controls and validation limits, and compatible dependency patch versions during implementation. Preserve the above contracts and avoid a broad dependency upgrade.
 
 The user needs to confirm the proposed email-code login and designate the admin email. They also need to approve this written design under the applicable brainstorming workflow before implementation. No additional publishing approval is required by their standing website instruction.
+
+## Subsequent user direction — 2 December 2026
+
+The user requires review extraction without paying Google or any provider. Replace the Places API approach with Google Business Profile API reads and server-side refresh-token authentication; never call the paid Places endpoint even if old credentials exist. The user confirmed diarmuidj.keane@gmail.com manages the verified listing. API approval/OAuth remain one-time prerequisites; no billing or widget subscription is authorised. The displayed dated fallback remains honest until a successful connection. This supersedes the earlier Places/billing setup section.

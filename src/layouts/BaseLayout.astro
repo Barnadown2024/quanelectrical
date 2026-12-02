@@ -16,12 +16,14 @@ import { stringifyJsonLd } from '../lib/json-ld.js';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
-import settings from '../data/settings.json';
+import { siteSettings } from '../lib/cms/public.js';
+const settings = await siteSettings(Astro.locals);
 
 const site = Astro.site ?? new URL('https://quanelectrical.com');
 const canonical = canonicalURL ? new URL(canonicalURL, site) : new URL(Astro.url.pathname, site);
 const canonicalHref = canonical.toString();
-const ogImage = image ? (image.startsWith('http') ? image : new URL(image, site).toString()) : new URL('/favicon.svg', site).toString();
+const sharingImage = image || settings.image;
+const ogImage = sharingImage ? (sharingImage.startsWith('http') ? sharingImage : new URL(sharingImage, site).toString()) : new URL('/favicon.svg', site).toString();
 ---
 
 <!doctype html>
@@ -29,16 +31,16 @@ const ogImage = image ? (image.startsWith('http') ? image : new URL(image, site)
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>{title} | Quan Electrical</title>
+		<title>{title} | {settings.siteTitle}</title>
 		<meta name="description" content={description} />
 		<meta name="keywords" content="electrician Kilkenny, electrical contractor Kilkenny, electrician South East Ireland, rewires Kilkenny, EICR periodic inspection, fuse board upgrade, EV charger installation, emergency electrician, Carlow Waterford Wexford Tipperary Kildare Laois, Quan Electrical" />
-		{noIndex && <meta name="robots" content="noindex, nofollow" />}
+		{(noIndex || Astro.locals.previewId) && <meta name="robots" content="noindex, nofollow" />}
 		<link rel="canonical" href={canonicalHref} />
 
 		<!-- Open Graph -->
 		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="Quan Electrical" />
-		<meta property="og:title" content={`${title} | Quan Electrical`} />
+		<meta property="og:site_name" content={settings.siteTitle} />
+		<meta property="og:title" content={`${title} | {settings.siteTitle}`} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalHref} />
 		<meta property="og:image" content={ogImage} />
@@ -46,7 +48,7 @@ const ogImage = image ? (image.startsWith('http') ? image : new URL(image, site)
 
 		<!-- Twitter Card -->
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={`${title} | Quan Electrical`} />
+		<meta name="twitter:title" content={`${title} | {settings.siteTitle}`} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
 
@@ -77,7 +79,7 @@ const ogImage = image ? (image.startsWith('http') ? image : new URL(image, site)
 				streetAddress: settings.address,
 			} : undefined,
 			areaServed: { '@type': 'GeoCircle', geoMidpoint: { '@type': 'GeoCoordinates', latitude: 52.6541, longitude: -7.2550 }, geoRadius: '50000' },
-			openingHoursSpecification: settings.openingHours ? { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '18:00' } : undefined,
+			openingHours: settings.openingHours || undefined,
 			priceRange: '€€',
 			image: ogImage,
 		})} />
@@ -88,8 +90,9 @@ const ogImage = image ? (image.startsWith('http') ? image : new URL(image, site)
 	</head>
 	<body class="min-h-screen bg-stone-50 text-slate-900 antialiased">
 		<a href="#main" class="skip-link">Skip to main content</a>
-		<Header siteTitle={settings.siteTitle} phone={settings.phone} email={settings.email} />
+		<Header navigation={settings.navigation} siteTitle={settings.siteTitle} phone={settings.phone} email={settings.email} />
 		<main id="main" tabindex="-1">
+        {Astro.locals.previewId && <div class="bg-amber-100 px-5 py-3 text-center font-semibold text-slate-900">Private draft preview — changes are not published.</div>}
 		<slot />
 		</main>
 		<Footer

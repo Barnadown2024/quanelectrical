@@ -1,0 +1,8 @@
+---
+const {data}=Astro.props;
+---
+<header class="max-w-3xl">
+ {data.eyebrow&&<p class="font-heading text-sm font-semibold uppercase tracking-wider text-amber-600">{data.eyebrow}</p>}
+ <h1 class="font-heading mt-2 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">{data.title}</h1>
+ {data.intro&&<p class="mt-4 whitespace-pre-line text-lg text-slate-600">{data.intro}</p>}
+</header>
