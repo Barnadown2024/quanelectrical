@@ -1,3 +1,4 @@
+import { icon } from "./icons.js";
 import { modules, listingFields, routeChoices } from "../../lib/cms/schema.js";
 export const element = (tag, attrs = {}, text) => {
   const e = document.createElement(tag);
@@ -26,8 +27,8 @@ export function renderEditor({
   notify,
 }) {
   const doc = structuredClone(record),
-    root = element("div"),
-    form = element("form", { class: "card" }),
+    root = element("div", { class: "editor-page" }),
+    form = element("form", { class: "panel editor-form" }),
     fields = element("div", { class: "fields" }),
     inputs = [];
   const definition =
@@ -50,7 +51,66 @@ export function renderEditor({
     const slugInput = root.querySelector("input[pattern]");
     if (slugInput) slugInput.readOnly = !!doc.revision;
   };
-  const change = () => onDirty(true);
+  const previewBox = element("div", { class: "mini-preview" });
+  function updatePreview() {
+    previewBox.replaceChildren();
+    const d = doc.data,
+      photo = d.photos?.[0],
+      image = photo?.src || d.image;
+    if (image)
+      previewBox.append(
+        element("img", {
+          class: "mini-cover",
+          src: image,
+          alt: photo?.alt || "",
+        }),
+      );
+    const body = element("div", { class: "mini-body" });
+    body.append(
+      element(
+        "span",
+        { class: "eyebrow" },
+        d.location || d.eyebrow || d.category || "QUAN ELECTRICAL",
+      ),
+      element("h2", {}, d.title || "Your heading"),
+    );
+    if (doc.type === "review")
+      body.append(
+        element("p", { class: "stars" }, "★".repeat(Number(d.rating) || 0)),
+      );
+    if (doc.id === "page:reviews")
+      body.append(
+        element(
+          "p",
+          { class: "stars" },
+          `${d.overallRating || 0} out of 5 · ${d.reviewCount || 0} reviews`,
+        ),
+      );
+    body.append(
+      element(
+        "p",
+        {},
+        (
+          d.intro ||
+          d.summary ||
+          d.body ||
+          d.tagline ||
+          "Your words will appear here as you edit."
+        ).slice(0, 750),
+      ),
+    );
+    if (d.phone || d.email)
+      body.append(
+        element("p", {}, [d.phone, d.email].filter(Boolean).join(" · ")),
+      );
+    const cta = d.ctaLabel || d.primaryLabel;
+    if (cta) body.append(element("span", { class: "preview-cta" }, cta));
+    previewBox.append(body);
+  }
+  const change = () => {
+    onDirty(true);
+    updatePreview();
+  };
   const heading = element("div", { class: "section-heading" });
   heading.append(element("div", {}, undefined));
   heading.firstChild.append(
@@ -64,6 +124,17 @@ export function renderEditor({
     ),
   );
   heading.append(button("Back", onCancel));
+  heading.firstChild.prepend(
+    element(
+      "span",
+      { class: "eyebrow" },
+      (
+        modules.find((m) =>
+          doc.type === "page" ? m.id === doc.slug : m.type === doc.type,
+        )?.label || "WEBSITE CONTENT"
+      ).toUpperCase(),
+    ),
+  );
   form.append(heading);
   if (!doc.revision) {
     const box = element("div", { class: "field wide" }),
@@ -448,7 +519,21 @@ export function renderEditor({
       );
     return wrap;
   }
-  for (const field of definition.fields) fields.append(renderField(field));
+  for (const field of definition.fields) {
+    const rendered = renderField(field);
+    if (field.kind === "photos") {
+      rendered.classList.add("photo-section");
+      rendered.prepend(
+        element("h2", {}, "Project photos"),
+        element(
+          "p",
+          {},
+          "Choose your best finished shots. The first photograph is your cover.",
+        ),
+      );
+    }
+    fields.append(rendered);
+  }
   if (["service", "project", "faq", "review"].includes(doc.type)) {
     const wrap = element("div", { class: "field" }),
       order = element("input", {
@@ -471,7 +556,27 @@ export function renderEditor({
   }
   form.append(fields);
   form.onsubmit = (e) => e.preventDefault();
-  root.append(form);
+  const layout = element("div", { class: "editor-layout" }),
+    aside = element("aside", { class: "sticky-preview" }),
+    label = element(
+      "div",
+      { class: "preview-label" },
+      doc.type === "project" ? "Your project preview" : "Your content preview",
+    );
+  label.prepend(icon("eye"));
+  const tip = element("div", { class: "tip" });
+  tip.append(
+    element("strong", {}, "Make it yours"),
+    element(
+      "p",
+      {},
+      "Real photographs and a few clear words help customers picture what you can do for them. Use Preview to check the full page before publishing.",
+    ),
+  );
+  aside.append(label, previewBox, tip);
+  layout.append(form, aside);
+  root.append(layout);
+  updatePreview();
   const toolbar = element("div", { class: "editor-toolbar" }),
     note = element(
       "span",

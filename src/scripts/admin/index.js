@@ -2,6 +2,8 @@ import { modules } from "../../lib/cms/schema.js";
 import { recordPath } from "../../lib/cms/paths.js";
 import { element, button, renderEditor } from "./editor.js";
 import { renderSharing } from "./sharing.js";
+import { renderProjects } from "./projects.js";
+import { icon } from "./icons.js";
 const login = document.querySelector("#login"),
   dashboard = document.querySelector("#dashboard"),
   workspace = document.querySelector("#workspace"),
@@ -9,7 +11,9 @@ const login = document.querySelector("#login"),
   status = document.querySelector("#status"),
   signout = document.querySelector("#signout");
 let records = [],
-  active = "home",
+  active = modules.some((m) => m.id === location.hash.slice(1))
+    ? location.hash.slice(1)
+    : "projects",
   dirty = false,
   busy = false,
   challenge;
@@ -37,12 +41,17 @@ async function api(action, data) {
   return body;
 }
 function showLogin() {
+  document.body.classList.remove("signed-in");
+  document.querySelector("#admin-sidebar").hidden = true;
+  document.querySelector("#current-section").textContent = "Welcome";
   login.hidden = false;
   dashboard.hidden = true;
   signout.hidden = true;
 }
 async function load() {
   records = (await api("records")).records;
+  document.body.classList.add("signed-in");
+  document.querySelector("#admin-sidebar").hidden = false;
   login.hidden = true;
   dashboard.hidden = false;
   signout.hidden = false;
@@ -55,6 +64,13 @@ function leave() {
     (!dirty || confirm("Leave this editor and discard your unsaved changes?"))
   );
 }
+document.querySelector(".sidebar .brand").onclick = (event) => {
+  event.preventDefault();
+  if (leave()) {
+    dirty = false;
+    renderModule("projects");
+  }
+};
 window.addEventListener("beforeunload", (event) => {
   if (dirty || busy) {
     event.preventDefault();
@@ -115,7 +131,10 @@ function openEditor(record) {
     }),
   );
 }
-function renderModule(id) {
+function renderModule(id, selectedProject) {
+  document.querySelector("#current-section").textContent =
+    modules.find((m) => m.id === id)?.label || "Website";
+  history.replaceState(null, "", "#" + id);
   active = id;
   tabs.replaceChildren();
   for (const module of modules) {
@@ -125,13 +144,45 @@ function renderModule(id) {
         renderModule(module.id);
       }
     });
+    tab.prepend(icon(module.id));
     tab.setAttribute("aria-current", module.id === id ? "page" : "false");
     tabs.append(tab);
   }
   workspace.replaceChildren();
   const module = modules.find((m) => m.id === id);
   if (id === "sharing") {
-    workspace.append(renderSharing(records, notify));
+    workspace.append(renderSharing(records, notify, selectedProject));
+    return;
+  }
+  if (id === "projects") {
+    workspace.append(
+      renderProjects(records, {
+        onAdd: () => {
+          const slug = "new-" + crypto.randomUUID().slice(0, 8);
+          openEditor({
+            id: "project:" + slug,
+            type: "project",
+            slug,
+            data: { title: "", photos: [], featured: false },
+            sortOrder: records.filter((r) => r.type === "project").length * 10,
+            revision: null,
+          });
+        },
+        onEdit: openEditor,
+        onArchive: archiveRecord,
+        onPreview: (r) => {
+          const tab = window.open(
+            recordPath(r) + "?preview=" + encodeURIComponent(r.id),
+            "_blank",
+          );
+          if (tab) tab.opener = null;
+          else notify("Allow pop-ups to preview this project.", true);
+        },
+        onShare: (r) => renderModule("sharing", r.id),
+        onIntro: () =>
+          openEditor(records.find((r) => r.id === "page:projects")),
+      }),
+    );
     return;
   }
   if (module.type === "page" || module.type === "settings") {
@@ -144,7 +195,7 @@ function renderModule(id) {
     else notify("This page has not been imported yet.", true);
     return;
   }
-  const card = element("section", { class: "card" }),
+  const card = element("section", { class: "collection-page" }),
     heading = element("div", { class: "section-heading" }),
     title = element("div");
   title.append(
@@ -225,39 +276,28 @@ function renderModule(id) {
               : "Draft",
       ),
     );
+    if (r.type === "review") {
+      text.append(
+        element("p", { class: "stars" }, "★".repeat(r.data.rating || 0)),
+        element(
+          "p",
+          { class: "review-excerpt" },
+          r.data.body || "Rated on Google without a written comment.",
+        ),
+      );
+    } else if (r.data.summary || r.data.body)
+      text.append(
+        element(
+          "p",
+          { class: "record-excerpt" },
+          (r.data.summary || r.data.body).slice(0, 180),
+        ),
+      );
     info.append(text);
     const controls = element("div", { class: "actions" });
     controls.append(
       button("Edit", () => openEditor(r)),
-      button(r.archived ? "Restore" : "Archive", async () => {
-        if (busy) return;
-        if (
-          !confirm(
-            r.archived
-              ? "Restore this item?"
-              : "Archive this item? It will be removed from the website and can be restored.",
-          )
-        )
-          return;
-        busy = true;
-        try {
-          remember(
-            (
-              await api("archive", {
-                id: r.id,
-                revision: r.revision,
-                archived: !r.archived,
-              })
-            ).record,
-          );
-          notify(r.archived ? "Item restored." : "Item archived.");
-          renderModule(id);
-        } catch (e) {
-          notify(e.message, true);
-        } finally {
-          busy = false;
-        }
-      }),
+      button(r.archived ? "Restore" : "Archive", () => archiveRecord(r)),
     );
     row.append(info, controls);
     list.append(row);
@@ -272,6 +312,35 @@ function renderModule(id) {
     );
   card.append(list);
   workspace.append(card);
+}
+async function archiveRecord(r) {
+  if (
+    busy ||
+    !confirm(
+      r.archived
+        ? "Restore this item?"
+        : "Archive this item? It will be removed from the website and can be restored.",
+    )
+  )
+    return;
+  busy = true;
+  try {
+    remember(
+      (
+        await api("archive", {
+          id: r.id,
+          revision: r.revision,
+          archived: !r.archived,
+        })
+      ).record,
+    );
+    notify(r.archived ? "Item restored." : "Item archived.");
+    renderModule(active);
+  } catch (e) {
+    notify(e.message, true);
+  } finally {
+    busy = false;
+  }
 }
 document.querySelector("#email-form").onsubmit = async (event) => {
   event.preventDefault();

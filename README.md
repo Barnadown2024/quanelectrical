@@ -5,14 +5,16 @@ Astro 5 / Tailwind 4 website hosted on the existing Cloudflare Pages project `qu
 ## Owner workflow
 
 1. Enter an authorised email at `/admin/`, then the eight-digit code sent to that address. Codes expire in ten minutes; sessions last twelve hours.
-2. Choose Homepage, About, Services, Projects, FAQs, Contact, Privacy, Terms or Settings.
+2. Choose a section from the navy sidebar: Homepage, About, Services, Projects, FAQs, Contact, Privacy, Terms, Settings, Google Reviews or Sharing. On phones, swipe the navigation strip to reach every section.
 3. Edit text/images. Save draft keeps changes private. Preview opens the actual page using the saved draft and requires your signed-in session.
 4. Publish updates the website directly. No GitHub login, commit or rebuild is involved. Concurrent edits are rejected rather than overwritten.
 5. Archive/Restore removes/restores collection items without permanently deleting them. Existing published addresses remain fixed.
 
+The Admin follows the original owner-dashboard mockup: navy sidebar, amber active section, consistent editing panels and draft summary previews. Projects opens with photo cards, real publication/draft counts, All/Published/Drafts/Archived filters and direct sharing actions.
+
 Projects support multiple JPEG/PNG/WebP photographs, captions, alt text, cover selection and display order. Browser resizing and server decode/re-encoding remove photo metadata. HEIC must be exported as JPEG first. New media is private in R2; the website serves it publicly only when referenced by published content.
 
-Sharing prepares Facebook, Instagram, WhatsApp, email, copied links/captions and square/portrait/Story PNGs. Nothing is posted or sent automatically. Instagram uses an exported photo and copied caption. Shared links are checked against the actual published project/version.
+Sharing provides the original two-column composer with platform choices, editable caption, a live branded post preview, photograph selector and square/portrait/Story PNGs. Nothing is posted or sent automatically. Instagram uses an exported photo and copied caption. Shared links are checked against the actual published project/version.
 
 ## Data and access
 
