@@ -55,5 +55,5 @@
 ### Task 5: Review and delivery
 
 - [x] Run test suite and build; independently review security and content/publishing paths.
-- [ ] Publish to the existing Cloudflare website and verify the actual live page and API status.
+- [x] Publish to the existing Cloudflare website and verify the actual live page and API status.
 - [ ] Finish the separately shareable concept and provide the live owner and mockup URLs with any remaining setup limitation.
