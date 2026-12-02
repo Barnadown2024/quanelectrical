@@ -133,7 +133,7 @@
       "title": "Website privacy",
       "metaTitle": "Privacy",
       "description": "Quan Electrical website privacy",
-      "body": "Quan Electrical uses the details you provide through the contact form, email or WhatsApp to respond to your enquiry and discuss the work you request. Enquiry details are handled through our website hosting and email services.\n\n\n\n## Google reviews\n\nOur website can request customer reviews and business ratings from Google Maps Platform. Reviews remain the words of their authors. The website does not require you to sign in to Google to read them. Author images and links may be supplied by Google.\n\nGoogle Maps features are subject to the [Google Privacy Policy](https://policies.google.com/privacy) and [Google Maps Additional Terms of Service](https://www.google.com/help/terms_maps/). Following a Google review link takes you to Google.\n\n\n\n## Owner sign-in\n\nThe website admin uses email sign-in codes and secure sessions. Only authorised editors can access unpublished text and photographs. Drafts are stored privately in our website database and image storage. Publishing makes the selected content publicly available on this website.\n\n\n\n## Questions\n\nContact [info@quanelectrical.com](mailto:info@quanelectrical.com) about information you have supplied through this website."
+      "body": "Quan Electrical uses the details you provide through the contact form, email or WhatsApp to respond to your enquiry and discuss the work you request. Enquiry details are handled through our website hosting and email services.\n\n\n\n## Google reviews\n\nSelected reviews are copied manually from our Google business listing. Reviews remain the words of their authors. The overall rating and review count reflect the date shown on the homepage. No connection to Google is made when you view these reviews on our website.\n\nGoogle Maps features are subject to the [Google Privacy Policy](https://policies.google.com/privacy) and [Google Maps Additional Terms of Service](https://www.google.com/help/terms_maps/). Following a Google review link takes you to Google.\n\n\n\n## Owner sign-in\n\nThe website admin uses email sign-in codes and secure sessions. Only authorised editors can access unpublished text and photographs. Drafts are stored privately in our website database and image storage. Publishing makes the selected content publicly available on this website.\n\n\n\n## Questions\n\nContact [info@quanelectrical.com](mailto:info@quanelectrical.com) about information you have supplied through this website."
     },
     "sortOrder": 0,
     "private": false
@@ -431,5 +431,199 @@
     },
     "sortOrder": 3,
     "private": false
+  },
+  {
+    "id": "page:reviews",
+    "type": "page",
+    "slug": "reviews",
+    "sortOrder": 0,
+    "data": {
+      "title": "What our customers say",
+      "intro": "Customer feedback from our Google business listing.",
+      "overallRating": 5,
+      "reviewCount": 15,
+      "checkedDate": "2026-12-02",
+      "sourceUrl": "https://www.google.com/search?q=quanelectrical&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95czydFPZ-J7vhJxjjXYwNl03FGKCZtqu5yfpAfFFQbkwJnfXgTgS0HmzpKFQq_Lic9MZjgjE%3D"
+    }
+  },
+  {
+    "id": "review:paula-hickey",
+    "type": "review",
+    "slug": "paula-hickey",
+    "sortOrder": 0,
+    "data": {
+      "title": "Paula Hickey",
+      "body": "",
+      "rating": 5,
+      "sourceUrl": "https://www.google.com/search?q=quanelectrical&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95czydFPZ-J7vhJxjjXYwNl03FGKCZtqu5yfpAfFFQbkwJnfXgTgS0HmzpKFQq_Lic9MZjgjE%3D"
+    }
+  },
+  {
+    "id": "review:gary-foley",
+    "type": "review",
+    "slug": "gary-foley",
+    "sortOrder": 10,
+    "data": {
+      "title": "Gary Foley",
+      "body": "Fuse board went down. Needed to get someone in urgently. Called Quan electrical, spoke to Larry. No nonsense, gave a reasonable quote, stuck to the timeline and very satisfied with the job. Happy to recommend or get back for future works.",
+      "rating": 5,
+      "sourceUrl": "https://www.google.com/search?q=quanelectrical&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95czydFPZ-J7vhJxjjXYwNl03FGKCZtqu5yfpAfFFQbkwJnfXgTgS0HmzpKFQq_Lic9MZjgjE%3D"
+    }
+  },
+  {
+    "id": "review:angela-quan",
+    "type": "review",
+    "slug": "angela-quan",
+    "sortOrder": 20,
+    "data": {
+      "title": "Angela Quan",
+      "body": "",
+      "rating": 5,
+      "sourceUrl": "https://www.google.com/search?q=quanelectrical&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95czydFPZ-J7vhJxjjXYwNl03FGKCZtqu5yfpAfFFQbkwJnfXgTgS0HmzpKFQq_Lic9MZjgjE%3D"
+    }
+  },
+  {
+    "id": "review:vaiva-sim",
+    "type": "review",
+    "slug": "vaiva-sim",
+    "sortOrder": 30,
+    "data": {
+      "title": "Vaiva Sim",
+      "body": "⭐⭐⭐⭐⭐\n\nLarry is a fantastic electrician — professional, reliable, and really knows his stuff. He arrived on time, explained everything clearly, and completed the work to a very high standard. He was friendly, tidy, and made sure everything was working perfectly before he left. It’s hard to find someone this dependable and easy to deal with. I’d highly recommend Larry to anyone looking for a skilled and trustworthy electrician.",
+      "rating": 5,
+      "sourceUrl": "https://www.google.com/search?q=quanelectrical&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95czydFPZ-J7vhJxjjXYwNl03FGKCZtqu5yfpAfFFQbkwJnfXgTgS0HmzpKFQq_Lic9MZjgjE%3D"
+    }
+  },
+  {
+    "id": "review:george-ongwech",
+    "type": "review",
+    "slug": "george-ongwech",
+    "sortOrder": 40,
+    "data": {
+      "title": "George ongwech",
+      "body": "Great professional electrician connected 3phase line to my shop",
+      "rating": 5,
+      "sourceUrl": "https://www.google.com/search?q=quanelectrical&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95czydFPZ-J7vhJxjjXYwNl03FGKCZtqu5yfpAfFFQbkwJnfXgTgS0HmzpKFQq_Lic9MZjgjE%3D"
+    }
+  },
+  {
+    "id": "review:sheila-long",
+    "type": "review",
+    "slug": "sheila-long",
+    "sortOrder": 50,
+    "data": {
+      "title": "Sheila Long",
+      "body": "Larry from Quan Electrical installed a new ceiling fan in my home. He did a thorough and professional job,, making sure the fan was securely mounted, balanced perfectly, and that all the wiring was completely safe. The fan runs beautifully and is completely silent. Would recommend.",
+      "rating": 5,
+      "sourceUrl": "https://www.google.com/search?q=quanelectrical&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95czydFPZ-J7vhJxjjXYwNl03FGKCZtqu5yfpAfFFQbkwJnfXgTgS0HmzpKFQq_Lic9MZjgjE%3D"
+    }
+  },
+  {
+    "id": "review:sharon-f",
+    "type": "review",
+    "slug": "sharon-f",
+    "sortOrder": 60,
+    "data": {
+      "title": "Sharon F",
+      "body": "Amazing work done in our house by Lar. Professional, reliable, and the quality of workmanship was outstanding from start to finish. Everything was completed to a very high standard and we couldn’t be happier with the results. Lar was great to deal with throughout the whole process. Highly recommend!",
+      "rating": 5,
+      "sourceUrl": "https://www.google.com/search?q=quanelectrical&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95czydFPZ-J7vhJxjjXYwNl03FGKCZtqu5yfpAfFFQbkwJnfXgTgS0HmzpKFQq_Lic9MZjgjE%3D"
+    }
+  },
+  {
+    "id": "review:canice-keane",
+    "type": "review",
+    "slug": "canice-keane",
+    "sortOrder": 70,
+    "data": {
+      "title": "Canice Keane",
+      "body": "Quan Electrical impressed us today by troubleshooting, solving and fixing a triple light switch that 3 other electrical contractors were unsuccessful fixing. In addition, Quan Electrical tidied up the estetics of a poorly installed lighting system in our roof light- well. Overall, they left us highly satisfied with the work done and we would highly recommend them for similar work.",
+      "rating": 5,
+      "sourceUrl": "https://www.google.com/search?q=quanelectrical&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95czydFPZ-J7vhJxjjXYwNl03FGKCZtqu5yfpAfFFQbkwJnfXgTgS0HmzpKFQq_Lic9MZjgjE%3D"
+    }
+  },
+  {
+    "id": "review:tommy-hackett",
+    "type": "review",
+    "slug": "tommy-hackett",
+    "sortOrder": 80,
+    "data": {
+      "title": "Tommy Hackett",
+      "body": "Had a electrical emergency and Larry came to the rescue. Coffee machine connection. Sockets and isolator. Also huge all the light fittings super quick",
+      "rating": 5,
+      "sourceUrl": "https://www.google.com/search?q=quanelectrical&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95czydFPZ-J7vhJxjjXYwNl03FGKCZtqu5yfpAfFFQbkwJnfXgTgS0HmzpKFQq_Lic9MZjgjE%3D"
+    }
+  },
+  {
+    "id": "review:kate-o-brien",
+    "type": "review",
+    "slug": "kate-o-brien",
+    "sortOrder": 90,
+    "data": {
+      "title": "Kate O Brien",
+      "body": "I used Quan electrical for my home studio renovations, he was really professional and super quick to slot me in.! Work was excellent and kept the place clean.",
+      "rating": 5,
+      "sourceUrl": "https://www.google.com/search?q=quanelectrical&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95czydFPZ-J7vhJxjjXYwNl03FGKCZtqu5yfpAfFFQbkwJnfXgTgS0HmzpKFQq_Lic9MZjgjE%3D"
+    }
+  },
+  {
+    "id": "review:nicola-neary",
+    "type": "review",
+    "slug": "nicola-neary",
+    "sortOrder": 100,
+    "data": {
+      "title": "Nicola Neary",
+      "body": "Larry is a very experienced electrician and focused on getting the job done! Highly recommended !",
+      "rating": 5,
+      "sourceUrl": "https://www.google.com/search?q=quanelectrical&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95czydFPZ-J7vhJxjjXYwNl03FGKCZtqu5yfpAfFFQbkwJnfXgTgS0HmzpKFQq_Lic9MZjgjE%3D"
+    }
+  },
+  {
+    "id": "review:josh-m-paul",
+    "type": "review",
+    "slug": "josh-m-paul",
+    "sortOrder": 110,
+    "data": {
+      "title": "Josh M Paul",
+      "body": "Larry, installed everything neatly, professionally and to a very high standard, with great attention to detail throughout. I highly recommend Quan Electrical.",
+      "rating": 5,
+      "sourceUrl": "https://www.google.com/search?q=quanelectrical&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95czydFPZ-J7vhJxjjXYwNl03FGKCZtqu5yfpAfFFQbkwJnfXgTgS0HmzpKFQq_Lic9MZjgjE%3D"
+    }
+  },
+  {
+    "id": "review:veselka-vulchanova",
+    "type": "review",
+    "slug": "veselka-vulchanova",
+    "sortOrder": 120,
+    "data": {
+      "title": "Veselka Vulchanova",
+      "body": "I highly recommend Larry from Quan Electrical Ltd. He completed the electrical installation for our extension, and the whole experience was excellent from start to finish.\n\nHe is reliable, efficient, and very professional. The work was done quickly, to a high standard, and at a very reasonable price. Communication was clear throughout, and everything was delivered exactly as agreed.\n\nAll work was properly certified, which gave us extra peace of mind regarding quality and safety.\n\nIf you’re looking for quality electrical work with no hassle, Larry is the right choice.",
+      "rating": 5,
+      "sourceUrl": "https://www.google.com/search?q=quanelectrical&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95czydFPZ-J7vhJxjjXYwNl03FGKCZtqu5yfpAfFFQbkwJnfXgTgS0HmzpKFQq_Lic9MZjgjE%3D"
+    }
+  },
+  {
+    "id": "review:margaret-harkin",
+    "type": "review",
+    "slug": "margaret-harkin",
+    "sortOrder": 130,
+    "data": {
+      "title": "Margaret Harkin",
+      "body": "Quan Electric did an excellent job on various wiring I needed in my house.. Quick response when contacted & work completed in a timely, tidy manner",
+      "rating": 5,
+      "sourceUrl": "https://www.google.com/search?q=quanelectrical&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95czydFPZ-J7vhJxjjXYwNl03FGKCZtqu5yfpAfFFQbkwJnfXgTgS0HmzpKFQq_Lic9MZjgjE%3D"
+    }
+  },
+  {
+    "id": "review:shane-farrell",
+    "type": "review",
+    "slug": "shane-farrell",
+    "sortOrder": 140,
+    "data": {
+      "title": "Shane Farrell",
+      "body": "Id Highly recommend Quan Electrical,\nLarry came out and was really professional and showed us the best way to layout our house,helped us with light,sockets and colours.Listened to our ideas and told us what we could do and not do.Very neat and clean work.\n\nOverall very happy with Quan Electrical🛠🪛⚡️",
+      "rating": 5,
+      "sourceUrl": "https://www.google.com/search?q=quanelectrical&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95czydFPZ-J7vhJxjjXYwNl03FGKCZtqu5yfpAfFFQbkwJnfXgTgS0HmzpKFQq_Lic9MZjgjE%3D"
+    }
   }
 ]

@@ -108,7 +108,7 @@ export async function publishRecord(db, id, expected) {
   return decode(r, true);
 }
 export async function archiveRecord(db, id, expected, archived) {
-  if (!/^(service|project|faq):/.test(id))
+  if (!/^(service|project|faq|review):/.test(id))
     throw new Error("Core pages cannot be archived.");
   const revision = crypto.randomUUID();
   const r = await db

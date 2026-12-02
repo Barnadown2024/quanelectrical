@@ -19,10 +19,10 @@ Sharing prepares Facebook, Instagram, WhatsApp, email, copied links/captions and
 - D1 binding `DB`: existing `quanelectrical-db`. `contact_submissions` is preserved. `cms_records` contains separate draft and published snapshots and revision checks.
 - R2 binding `MEDIA`: **private** bucket `quanelectrical-media`. Keep public bucket access disabled.
 - Runtime secrets `ADMIN_EMAILS` (comma-separated allowlist) and `ADMIN_AUTH_SECRET` (cryptographic random secret) enable login. No public-address fallback is allowed.
-- Existing `RESEND_API_KEY` and `EMAIL_FROM` send sign-in codes; `NOTIFICATION_EMAIL` controls enquiry alerts separately. Updating the public contact email in Settings does not grant admin access.
+- The private `MAILER` service binding sends sign-in codes and enquiry alerts through Cloudflare Email Service. `NOTIFICATION_EMAIL` controls the alert destination. Legacy Resend settings are unused. Updating the public contact email in Settings does not grant admin access.
 - Sessions use hashed random tokens and Secure/HttpOnly/SameSite cookies; challenges are hashed, expire, permit five guesses and are rate limited by address/IP. Removing an email from the allowlist revokes its access on the next request.
 - Legacy GitHub OAuth routes return 410 and Decap has been removed. GitHub remains a developer source/deployment system only. Legacy function/helper files are retained for historical tests and are not routed by the advanced-mode Worker.
-- Google reviews are read-only and use `/api/reviews`. No API review content is persisted.
+- Google Reviews in Admin manages manually copied reviews and the dated rating summary. Published reviews are stored in D1; drafts stay private. `/api/reviews` returns only published content and never calls Google.
 
 ## Develop and verify
 
@@ -55,18 +55,28 @@ User preference authorises publication after checks. Preserve the current Pages 
 
 Recovery must retain current D1/R2 content. Rolling source back to the old Git-only renderer can hide newly authored content; prefer the last working CMS deployment or a forward fix. Keep a D1 export (including current CMS records) and R2 media backup plus deployed source version. Restore/test these in an isolated database/bucket before any production restore. Never reseed over newer content or delete the current storage to roll back application code.
 
-## Automatic Google reviews — no paid review service
+## Manual Google reviews — no paid connection
 
-The owner explicitly requires no Google or third-party review fees. `/api/reviews` therefore uses only the Google Business Profile APIs; the paid Places endpoint and key flow are removed, with a regression test preventing their use. No billing account or paid Google service has been activated by this work.
+The owner chose manual updates on 2 December 2026. No Google API, OAuth connection, billing account or paid review widget is needed. The homepage renders published D1 review records without contacting Google.
 
-The user confirmed that `diarmuidj.keane@gmail.com` manages Quan Electrical's verified Business Profile. The remaining one-time prerequisites are Google API project approval and OAuth authorisation by that manager. Follow Google's Business Profile prerequisites and OAuth documentation; do not attach billing or purchase a widget. If Google requires a billing action, stop and report it rather than enrolling the user.
+In Admin, open **Google Reviews** to add or edit a reviewer name, original review text, stars and Google source link. Use **Edit rating summary** to update the overall Google rating, total review count and date checked. Save draft and Preview keep edits private; Publish updates the homepage immediately. Copy genuine reviews accurately and check the summary against the Google listing. The website clearly displays the date checked and links to Google for current feedback.
 
-Server-only secrets: `GOOGLE_BUSINESS_CLIENT_ID`, `GOOGLE_BUSINESS_CLIENT_SECRET`, `GOOGLE_BUSINESS_REFRESH_TOKEN`, `GOOGLE_BUSINESS_LOCATION` (accounts/ACCOUNT/locations/LOCATION). Use a production OAuth consent configuration so refresh access is not limited by a testing-mode token expiry. Read the correct managed location before configuring it. The implementation uses only read calls and exposes no reply/edit controls.
-
-The route refreshes access automatically, verifies the business name, retrieves paginated reviews/rating/count and preserves author/source attribution. It does not persist API review content. Until connected it returns `available:false`; the homepage retains the pre-existing verified reviews and explicitly dated 2 December 2026 snapshot. No ongoing owner review entry is required after authorisation, but revoked access needs reconnecting.
-
-Sources: https://developers.google.com/my-business/content/prereqs ; https://developers.google.com/my-business/content/implement-oauth ; https://developers.google.com/my-business/reference/rest/v4/accounts.locations.reviews/list .
+All 15 reviews visible on the Google listing were copied on 2 December 2026: 13 written reviews and two rating-only entries, preserving names, wording and stars. The 5.0 / 15 summary remains dated 2 December 2026. Existing Google API setup was stopped before an access application or OAuth authorisation was submitted; no review service is used.
 
 ## Dependency scope
 
 This migration retains the approved Astro 5 / Cloudflare adapter 12 runtime. npm reports advisories in that older dependency tree. Image transformation endpoints use passthrough (no native Sharp at runtime); owner HTML/MDX, Astro actions, server islands and hydrated component rendering are not used. A framework-major upgrade is a separate compatibility project; do not run `npm audit fix --force` as part of this migration.
+
+## Cloudflare outgoing email
+
+`workers/mailer/` is a private Worker with public endpoints disabled and a `send_email` binding restricted to info@quanelectrical.com and diarmuidj.keane@gmail.com. Both were observed Verified in Cloudflare. The website invokes it through the internal MAILER binding; no external API key or Resend fallback is used.
+
+Sender: `Quan Electrical <noreply@notify.quanelectrical.com>`. Onboard only `notify.quanelectrical.com` for Email Sending. Its bounce MX, SPF, DKIM and DMARC records are separate from the root domain's Microsoft 365 incoming mail records; never replace the root MX records with Cloudflare routing records. Sending to the two verified addresses uses Cloudflare's free verified-destination capability; no Workers Paid upgrade is required.
+
+Deploy the private Worker before the website:
+
+```sh
+npx wrangler deploy --config workers/mailer/wrangler.toml
+npm run build
+npx wrangler pages deploy dist --project-name quanelectrical --branch main
+```

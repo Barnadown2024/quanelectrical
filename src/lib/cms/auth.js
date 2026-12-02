@@ -1,3 +1,4 @@
+import { sendMail } from "./mail.js";
 export const json = (data, status = 200, extra = {}) =>
   Response.json(data, {
     status,
@@ -78,34 +79,15 @@ const ipKey = async (request, env, purpose) =>
     purpose + ":" + (request.headers.get("CF-Connecting-IP") || "unknown"),
   );
 export async function sendCode(env, email, code) {
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${env.RESEND_API_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: env.EMAIL_FROM,
-      to: [email],
-      subject: "Your Quan Electrical admin sign-in code",
-      text: `Your sign-in code is ${code}. It expires in 10 minutes and can be used once. If you did not request this, ignore this email.`,
-    }),
-    signal: AbortSignal.timeout(10000),
+  await sendMail(env, {
+    to: email,
+    subject: "Your Quan Electrical admin sign-in code",
+    text: `Your sign-in code is ${code}. It expires in 10 minutes and can be used once. If you did not request this, ignore this email.`,
   });
-  if (!response.ok) {
-    const detail = await response.json().catch(() => ({}));
-    console.error(
-      "Admin sign-in email rejected",
-      response.status,
-      String(detail.name || "").slice(0, 100),
-      String(detail.message || "").slice(0, 500),
-    );
-    throw new Error("Email delivery is unavailable. Try again shortly.");
-  }
 }
 export async function requestCode(request, env, send = sendCode) {
   if (!sameOrigin(request)) return originDenied();
-  if (!configured(env) || !env.RESEND_API_KEY || !env.EMAIL_FROM)
+  if (!configured(env) || !env.MAILER?.fetch)
     return json(
       { error: "Admin sign-in is awaiting its one-time email setup." },
       503,

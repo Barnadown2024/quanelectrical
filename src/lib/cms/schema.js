@@ -1,3 +1,4 @@
+import { isGoogleSource } from "./reviews.js";
 import { safeUrl } from "./render.js";
 const f = (name, label, kind = "text") => ({ name, label, kind });
 const meta = [
@@ -127,7 +128,30 @@ export const modules = [
       f("navigation", "Navigation", "navigation"),
     ],
   },
-  { id: "reviews", label: "Google Reviews", type: "readonly" },
+  {
+    id: "reviews",
+    label: "Google Reviews",
+    type: "review",
+    page: true,
+    pageFields: [
+      f("title", "Reviews heading"),
+      f("intro", "Introduction", "textarea"),
+      f("overallRating", "Overall Google rating", "score"),
+      f("reviewCount", "Total Google review count", "count"),
+      f("checkedDate", "Date checked on Google", "date"),
+      f("sourceUrl", "Google business listing link", "googleUrl"),
+    ],
+    fields: [
+      f("title", "Reviewer name"),
+      f("rating", "Stars", "rating"),
+      f(
+        "body",
+        "Original Google review text (leave blank for a rating-only review)",
+        "textarea",
+      ),
+      f("sourceUrl", "Google review link", "googleUrl"),
+    ],
+  },
   { id: "sharing", label: "Sharing", type: "readonly" },
 ];
 export const listingFields = lead;
@@ -145,7 +169,7 @@ export function definition(type, slug) {
   if (type === "page") {
     const d = modules.find((m) => m.id === slug);
     if (!d) throw new Error("Unknown page.");
-    return d.page ? { fields: listingFields } : d;
+    return d.page ? { fields: d.pageFields || listingFields } : d;
   }
   return modules.find((m) => m.type === type);
 }
@@ -153,7 +177,9 @@ export function validateRecord(input) {
   if (!input || typeof input !== "object") throw new Error("Invalid document.");
   const { type, slug } = input;
   if (
-    !["page", "settings", "service", "project", "faq"].includes(type) ||
+    !["page", "settings", "service", "project", "faq", "review"].includes(
+      type,
+    ) ||
     !/^[-a-z0-9]{1,100}$/.test(slug || "") ||
     input.id !== `${type}:${slug}`
   )
@@ -171,6 +197,35 @@ export function validateRecord(input) {
   const data = {};
   for (const field of def.fields) {
     const value = input.data[field.name];
+    if (["rating", "score", "count"].includes(field.kind)) {
+      const n = Number(value);
+      const max = field.kind === "count" ? 10000000 : 5;
+      const min = field.kind === "rating" ? 1 : 0;
+      if (
+        value === undefined ||
+        value === "" ||
+        !Number.isFinite(n) ||
+        n < min ||
+        n > max ||
+        (field.kind !== "score" && !Number.isInteger(n))
+      )
+        throw new Error(
+          field.kind === "count"
+            ? "Invalid review count."
+            : "The rating / stars must be between " + min + " and " + max + ".",
+        );
+      data[field.name] = n;
+      continue;
+    }
+    if (field.kind === "googleUrl") {
+      const text = String(value || "");
+      if (text && !isGoogleSource(text))
+        throw new Error(
+          "Use an https link to the original review or listing on Google.",
+        );
+      data[field.name] = text;
+      continue;
+    }
     if (field.kind === "checkbox") {
       data[field.name] = !!value;
       continue;
@@ -235,6 +290,15 @@ export function validateRecord(input) {
     data[field.name] = text;
   }
   if (!data.title?.trim()) throw new Error("A heading or name is required.");
+  if (type === "page" && slug === "reviews") {
+    if (
+      !/^\d{4}-\d{2}-\d{2}$/.test(data.checkedDate) ||
+      Number.isNaN(Date.parse(data.checkedDate))
+    )
+      throw new Error("Enter the date you checked the Google listing.");
+    if (!data.sourceUrl)
+      throw new Error("Add the Google business listing link.");
+  }
   const sortOrder = Number(input.sortOrder || 0);
   if (!Number.isSafeInteger(sortOrder) || Math.abs(sortOrder) > 1000000)
     throw new Error("Invalid display order.");

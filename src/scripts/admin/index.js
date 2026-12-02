@@ -100,7 +100,12 @@ function openEditor(record) {
       },
       onPreview: (record, tab) => {
         const url =
-          recordPath(record) + "?preview=" + encodeURIComponent(record.id);
+          recordPath(record) +
+          "?preview=" +
+          encodeURIComponent(record.id) +
+          (record.type === "review" || record.id === "page:reviews"
+            ? "#reviews"
+            : "");
         if (tab) tab.location = url;
         else
           notify(
@@ -129,10 +134,6 @@ function renderModule(id) {
     workspace.append(renderSharing(records, notify));
     return;
   }
-  if (id === "reviews") {
-    renderReviews();
-    return;
-  }
   if (module.type === "page" || module.type === "settings") {
     const record = records.find(
       (r) =>
@@ -151,26 +152,37 @@ function renderModule(id) {
     element(
       "p",
       {},
-      "Manage your content, save drafts and publish when ready.",
+      id === "reviews"
+        ? "Copy genuine Google reviews exactly as written. Check the overall rating and count on Google when updating the summary."
+        : "Manage your content, save drafts and publish when ready.",
     ),
   );
   const actions = element("div", { class: "actions" });
   actions.append(
-    button("Edit page introduction", () =>
-      openEditor(records.find((r) => r.id === `page:${id}`)),
+    button(
+      id === "reviews" ? "Edit rating summary" : "Edit page introduction",
+      () => openEditor(records.find((r) => r.id === `page:${id}`)),
     ),
     button(
       "Add " +
-        { service: "service", project: "project", faq: "question" }[
-          module.type
-        ],
+        {
+          service: "service",
+          project: "project",
+          faq: "question",
+          review: "review",
+        }[module.type],
       () => {
         const slug = "new-" + crypto.randomUUID().slice(0, 8);
         openEditor({
           id: `${module.type}:${slug}`,
           type: module.type,
           slug,
-          data: { title: "", photos: [], sections: [] },
+          data: {
+            title: "",
+            photos: [],
+            sections: [],
+            ...(module.type === "review" ? { rating: 5 } : {}),
+          },
           sortOrder: records.filter((r) => r.type === module.type).length * 10,
           revision: null,
         });
@@ -260,77 +272,6 @@ function renderModule(id) {
     );
   card.append(list);
   workspace.append(card);
-}
-async function renderReviews() {
-  const card = element("section", { class: "card" });
-  card.append(
-    element("h1", {}, "Google Reviews"),
-    element(
-      "p",
-      {},
-      "Reviews are supplied automatically by Google. There is nothing to enter or maintain here.",
-    ),
-    element("img", {
-      src: "/brand/google-maps-dark.svg",
-      alt: "Google Maps",
-      class: "google-logo",
-    }),
-  );
-  const message = element("p", {}, "Checking the connection…");
-  card.append(message);
-  workspace.append(card);
-  try {
-    const res = await fetch("/api/reviews", { cache: "no-store" }),
-      data = await res.json();
-    if (active !== "reviews") return;
-    message.textContent = data.available
-      ? `Connected${data.rating ? " · " + data.rating + " stars" : ""}${typeof data.reviewCount === "number" ? " · " + data.reviewCount + " reviews" : ""}.`
-      : "The free Business Profile connection is awaiting its one-time Google authorisation. The website currently shows the dated verified reviews.";
-    if (data.googleMapsUrl)
-      card.append(
-        element(
-          "a",
-          { href: data.googleMapsUrl, target: "_blank", rel: "noopener" },
-          "Read reviews on Google",
-        ),
-      );
-    for (const review of data.reviews || []) {
-      const item = element("article", { class: "review-card" });
-      item.append(
-        element("h2", {}, review.author),
-        element("p", {}, review.quote),
-      );
-      if (review.authorUrl)
-        item.append(
-          element(
-            "a",
-            { href: review.authorUrl, target: "_blank", rel: "noopener" },
-            "Author profile",
-          ),
-        );
-      if (review.url)
-        item.append(
-          element(
-            "a",
-            { href: review.url, target: "_blank", rel: "noopener" },
-            " · Original review",
-          ),
-        );
-      card.append(item);
-    }
-    for (const attr of data.attributions || [])
-      if (attr.uri)
-        card.append(
-          element(
-            "a",
-            { href: attr.uri, target: "_blank", rel: "noopener" },
-            attr.name || "Source attribution",
-          ),
-        );
-  } catch {
-    message.textContent =
-      "The review connection could not be checked. Try again shortly.";
-  }
 }
 document.querySelector("#email-form").onsubmit = async (event) => {
   event.preventDefault();

@@ -11,6 +11,11 @@ test("new images are private until referenced by a published document; fake imag
     DB: database(),
     ADMIN_EMAILS: "owner@example.com",
     ADMIN_AUTH_SECRET: "fixture-secret",
+    MAILER: {
+      async fetch() {
+        return Response.json({ success: true });
+      },
+    },
     RESEND_API_KEY: "fixture",
     EMAIL_FROM: "site@example.com",
     MEDIA: {

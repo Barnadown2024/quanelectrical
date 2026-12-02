@@ -11,6 +11,11 @@ const env = () => ({
   DB: database(),
   ADMIN_EMAILS: "owner@example.com,second@example.com",
   ADMIN_AUTH_SECRET: "a-long-random-secret-for-testing-only",
+  MAILER: {
+    async fetch() {
+      return Response.json({ success: true });
+    },
+  },
   RESEND_API_KEY: "fixture",
   EMAIL_FROM: "site@example.com",
 });

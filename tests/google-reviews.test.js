@@ -1,6 +1,105 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {onRequestGet} from '../functions/api/reviews.js';
-const env={GOOGLE_BUSINESS_CLIENT_ID:'client-id',GOOGLE_BUSINESS_CLIENT_SECRET:'private-secret',GOOGLE_BUSINESS_REFRESH_TOKEN:'private-refresh',GOOGLE_BUSINESS_LOCATION:'accounts/123/locations/456'};
-test('missing free Google connection returns an honest unavailable state',async()=>{const response=await onRequestGet({env:{}});assert.equal(response.status,503);const data=await response.json();assert.equal(data.available,false);assert.deepEqual(data.reviews,[]);assert.equal(response.headers.get('Cache-Control'),'no-store');});
-test('paid Places credentials can never cause a paid Google request',async()=>{const original=globalThis.fetch;let requests=0;globalThis.fetch=()=>{requests++;throw new Error('No paid requests allowed')};try{const response=await onRequestGet({env:{GOOGLE_PLACES_API_KEY:'unused',GOOGLE_PLACE_ID:'unused'}});assert.equal(response.status,503);assert.equal(requests,0)}finally{globalThis.fetch=original}});
-test('Business Profile reviews refresh automatically with source attribution and no exposed credentials',async()=>{const original=globalThis.fetch;globalThis.fetch=async(url,options)=>{if(url==='https://oauth2.googleapis.com/token')return Response.json({access_token:'access-token'});assert.equal(options.headers.Authorization,'Bearer access-token');if(url.startsWith('https://mybusinessbusinessinformation.googleapis.com/'))return Response.json({title:'Quan Electrical',metadata:{mapsUri:'https://maps.google.com/?cid=123'}});assert.ok(url.startsWith('https://mybusiness.googleapis.com/v4/accounts/123/locations/456/reviews'));return Response.json({averageRating:4.9,totalReviewCount:18,reviews:[{reviewId:'review-1',reviewer:{displayName:'A Customer',profilePhotoUrl:'https://example.com/avatar.jpg'},starRating:'FIVE',comment:'Original customer words.',updateTime:'2026-12-01T10:00:00Z'}]})};try{const response=await onRequestGet({env});const data=await response.json();assert.equal(response.status,200);assert.equal(data.provider,'google-business-profile');assert.equal(data.rating,4.9);assert.equal(data.reviewCount,18);assert.equal(data.reviews[0].quote,'Original customer words.');assert.equal(data.reviews[0].author,'A Customer');assert.equal(data.reviews[0].rating,5);assert.equal(data.reviews[0].url,'https://maps.google.com/?cid=123');assert.ok(!JSON.stringify(data).includes('private-'));assert.ok(!JSON.stringify(data).includes('access-token'));assert.equal(response.headers.get('Cache-Control'),'no-store')}finally{globalThis.fetch=original}});
-test('Google failures never expose credentials or invent a stale rating',async()=>{const original=globalThis.fetch;globalThis.fetch=async()=>Response.json({error:'private-secret'},{status:403});try{const response=await onRequestGet({env});const data=await response.json();assert.equal(response.status,503);assert.equal(data.rating,undefined);assert.ok(!JSON.stringify(data).includes('private-secret'))}finally{globalThis.fetch=original}});
+import test from "node:test";
+import assert from "node:assert/strict";
+import { database } from "./helpers/d1.js";
+import {
+  importRecords,
+  saveRecord,
+  publishRecord,
+} from "../src/lib/cms/store.js";
+import { onRequestGet } from "../functions/api/reviews.js";
+const summary = {
+  id: "page:reviews",
+  type: "page",
+  slug: "reviews",
+  data: {
+    title: "What our customers say",
+    overallRating: 5,
+    reviewCount: 15,
+    checkedDate: "2026-12-02",
+    sourceUrl: "https://www.google.com/search?q=quanelectrical",
+  },
+};
+const review = {
+  id: "review:customer",
+  type: "review",
+  slug: "customer",
+  data: {
+    title: "Real Customer",
+    body: "Original customer words.",
+    rating: 5,
+    sourceUrl: "https://www.google.com/maps/reviews/123",
+  },
+};
+test("manual reviews preserve author words, rating and the checked date without Google API calls", async () => {
+  const DB = database();
+  await importRecords(DB, [summary, review]);
+  const original = globalThis.fetch;
+  let requests = 0;
+  globalThis.fetch = () => {
+    requests++;
+    throw new Error("External requests are disabled");
+  };
+  try {
+    const response = await onRequestGet({
+      env: {
+        DB,
+        GOOGLE_PLACES_API_KEY: "obsolete",
+        GOOGLE_BUSINESS_REFRESH_TOKEN: "obsolete",
+      },
+    });
+    const data = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(data.mode, "manual");
+    assert.equal(data.rating, 5);
+    assert.equal(data.reviewCount, 15);
+    assert.equal(data.checkedDate, "2026-12-02");
+    assert.equal(data.reviews[0].author, "Real Customer");
+    assert.equal(data.reviews[0].quote, "Original customer words.");
+    assert.equal(requests, 0);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+test("review draft edits stay private until published", async () => {
+  const DB = database();
+  await importRecords(DB, [summary, review]);
+  let saved = await saveRecord(DB, {
+    ...review,
+    id: "review:private",
+    slug: "private",
+    data: { ...review.data, title: "New unpublished customer" },
+  });
+  let data = await (await onRequestGet({ env: { DB } })).json();
+  assert.equal(data.reviews.length, 1);
+  await publishRecord(DB, saved.id, saved.revision);
+  data = await (await onRequestGet({ env: { DB } })).json();
+  assert.equal(data.reviews.length, 2);
+});
+test("invalid stars and non-Google source links cannot be saved as Google reviews", async () => {
+  const DB = database();
+  await assert.rejects(
+    () => saveRecord(DB, { ...review, data: { ...review.data, rating: 6 } }),
+    /rating|stars/i,
+  );
+  await assert.rejects(
+    () =>
+      saveRecord(DB, {
+        ...review,
+        data: { ...review.data, sourceUrl: "https://example.com/fake-review" },
+      }),
+    /Google/,
+  );
+});
+test("rating-only reviews and genuine Maps app source links can be saved", async () => {
+  const DB = database();
+  const saved = await saveRecord(DB, {
+    ...review,
+    data: {
+      ...review.data,
+      body: "",
+      sourceUrl: "https://maps.app.goo.gl/example",
+    },
+  });
+  assert.equal(saved.data.body, "");
+  assert.equal(saved.data.rating, 5);
+});

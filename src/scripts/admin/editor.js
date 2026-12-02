@@ -33,7 +33,11 @@ export function renderEditor({
   const definition =
     doc.type === "page"
       ? modules.find((m) => m.id === doc.slug)?.page
-        ? { fields: listingFields }
+        ? {
+            fields:
+              modules.find((m) => m.id === doc.slug).pageFields ||
+              listingFields,
+          }
         : modules.find((m) => m.id === doc.slug)
       : modules.find((m) => m.type === doc.type);
   let working = false;
@@ -407,23 +411,34 @@ export function renderEditor({
         ...(field.kind === "textarea"
           ? { rows: field.name === "body" ? 10 : 4 }
           : {
-              type:
-                field.kind === "email"
-                  ? "email"
-                  : field.kind === "date"
-                    ? "date"
-                    : "text",
+              type: ["rating", "score", "count"].includes(field.kind)
+                ? "number"
+                : field.kind === "googleUrl"
+                  ? "url"
+                  : field.kind === "email"
+                    ? "email"
+                    : field.kind === "date"
+                      ? "date"
+                      : "text",
             }),
       });
-      input.value = value || "";
+      input.value = value ?? "";
+      if (["rating", "score", "count"].includes(field.kind)) {
+        input.min = field.kind === "rating" ? "1" : "0";
+        input.max = field.kind === "count" ? "10000000" : "5";
+        input.step = field.kind === "score" ? "0.1" : "1";
+        input.required = true;
+      }
       input.addEventListener("input", () => {
-        doc.data[field.name] = input.value;
+        doc.data[field.name] = ["rating", "score", "count"].includes(field.kind)
+          ? Number(input.value)
+          : input.value;
         change();
       });
       if (field.name === "title") input.required = true;
     }
     wrap.append(input);
-    if (field.name === "body")
+    if (field.name === "body" && doc.type !== "review")
       wrap.append(
         element(
           "small",
@@ -434,7 +449,7 @@ export function renderEditor({
     return wrap;
   }
   for (const field of definition.fields) fields.append(renderField(field));
-  if (["service", "project", "faq"].includes(doc.type)) {
+  if (["service", "project", "faq", "review"].includes(doc.type)) {
     const wrap = element("div", { class: "field" }),
       order = element("input", {
         type: "number",

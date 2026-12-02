@@ -93,3 +93,9 @@ The user needs to confirm the proposed email-code login and designate the admin 
 ## Subsequent user direction — 2 December 2026
 
 The user requires review extraction without paying Google or any provider. Replace the Places API approach with Google Business Profile API reads and server-side refresh-token authentication; never call the paid Places endpoint even if old credentials exist. The user confirmed diarmuidj.keane@gmail.com manages the verified listing. API approval/OAuth remain one-time prerequisites; no billing or widget subscription is authorised. The displayed dated fallback remains honest until a successful connection. This supersedes the earlier Places/billing setup section.
+
+## Confirmed email provider — 2 December 2026
+
+Use Cloudflare Email Service, not Resend. The user approved activation of notify.quanelectrical.com with isolated sender DNS records and free sending to the two already verified addresses. Existing Microsoft365 root mailbox MX remains unchanged. The site calls a private recipient-restricted Worker through a service binding. Real code delivery, production sign-in, draft save and publish were verified. This supersedes any earlier interpretation that Resend should be configured.
+
+2026-12-02 user override: reviews are now maintained manually in Admin, with no automatic Google API connection. Google Reviews manages reviewer name, original text (optional for genuine rating-only entries), stars, source link and order, plus homepage rating/count/date-checked summary. Same private draft/preview/publish workflow as other content. Initial content is all 15 reviews visible on the Google listing, including two ratings without text; no fabricated comments. Google setup stopped; no paid services or billing changes.
